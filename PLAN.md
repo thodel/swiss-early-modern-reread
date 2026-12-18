@@ -87,6 +87,28 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 - Rahmen und Gestaltung wie die vier bisherigen Seiten.
 - Die Scans werden nicht weitergegeben; die Seite verlinkt die Bibliotheken.
 
+## 2a. Verhältnis zum FRB-Projekt
+
+Das FRB wird nicht hier neu gelesen. Es läuft als eigenes Projekt in `fontes-rerum-bernensium-print` weiter, in seiner
+eigenen Session «Fontes Rerum Bernensium Repository». Stand dort (git, 06.12.2026):
+- Alle 8 718 Seiten sind gelesen und nachgeprüft.
+- 9 481 Stücke haben Anker, Seitenspannen, Datum und die Trennung von Regest und Wortlaut.
+- Die Handprüfung von 50 Stücken ist vorbereitet.
+- Die Ausstellungsorte sind gegen Wikidata und HLS verknüpft.
+- Offen sind Personen, Register, TEI und die Website.
+
+Daraus folgt:
+- **Für `smr` ist das FRB die Vorlage.** Die Stufen 2–6 (`structure`, `segment`, `dates`, `places`) werden erst
+  übernommen, wenn sie dort abgenommen sind, also nach der Handprüfung der 50 Stücke. Bis dahin baut `smr` nur Stufe
+  0–1.
+- **Ein Code, nicht zwei.** Was beide brauchen (IIIF, OCR-Lauf, Schleifenerkennung, Gliederung, Datum), soll später
+  ein gemeinsames Paket werden. Bis dahin werden Verbesserungen von `frb_print` nach `smr` übertragen, nicht umgekehrt
+  abgezweigt, und Abweichungen hier vermerkt.
+- **Website:** Auf der gemeinsamen Seite erscheint das FRB als eigenes Werk, aber mit Verweis auf seine eigene
+  Website und ohne Kopie der Daten. Sobald es dort Stück-JSON gibt (`out/split/<vol>.jsonl`), fliesst es in das
+  gemeinsame Register ein. Ob es später ganz in die gemeinsame Seite aufgeht, entscheidet die FRB-Session nach ihrem
+  Abschluss.
+
 ## 3. Phasen
 
 | Phase | Was | Abnahme |
@@ -121,8 +143,7 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 
 1. Repo-Name und Sichtbarkeit: lokal angelegt als `swiss-materials-reread`, noch nicht auf GitHub.
 2. Reihenfolge innerhalb von Welle 1 (Vorschlag: Hidber, Regesten der Archive, Justinger, Anshelm, Steck/Tobler, Tschudi).
-3. Wird das FRB später in diese Website eingebunden (als Werk `frb`) oder bleibt es eigenständig und nur verlinkt?
-4. Gehört das UB Zürich hierher? Dafür bräuchte es eine Klärung mit dem Staatsarchiv Zürich (Scans, Rechte Bd. 12–13).
+3. Gehört das UB Zürich hierher? Dafür bräuchte es eine Klärung mit dem Staatsarchiv Zürich (Scans, Rechte Bd. 12–13).
 
 ## 6. Befehle
 
