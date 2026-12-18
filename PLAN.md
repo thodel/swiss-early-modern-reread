@@ -1,0 +1,136 @@
+# Medieval and Early Modern Swiss Materials (reread): Plan
+
+Stand 18.12.2026. Fünftes Glied der Reihe nach [ssrq_print](https://github.com/thodel/ssrq_print),
+[ea_print](https://github.com/thodel/ea_print), qw_print/qsg_print und
+[fontes-rerum-bernensium-print](https://github.com/thodel/fontes-rerum-bernensium-print). In diesem Projekt kommen die
+gedruckten **Urkundenbücher, Regestenwerke, Aktensammlungen und Chronikausgaben** des 18. bis frühen 20. Jahrhunderts
+zusammen, die in diesen Editionen am häufigsten zitiert werden. Sie werden aus freien IIIF-Scans neu gelesen, als TEI
+je Band aufbereitet und auf **einer** Website vorgestellt, mit einem gemeinsamen Register und Verweisen aus SSRQ, EA,
+QW, QSG und FRB auf das einzelne Stück.
+
+Der Code ist von `frb_print` abgeleitet; dort lief die Pipeline bereits einmal ganz durch (8 718 Seiten).
+
+---
+
+## 1. Auswahl
+
+Die Kandidaten kamen aus dem Verweisnetz (`vernetzte-vormoderne`, `config/werke.tsv`) und wurden nach der Zahl ihrer
+Zitate in SSRQ, QW, QSG und EA geordnet. Zwei Recherchen vom 18.12.2026 haben dann je Band das beste freie
+Digitalisat gesucht. Aufgenommen ist ein Werk, wenn alle drei Bedingungen erfüllt sind:
+1. Es gibt **IIIF** bei e-rara, MDZ (BSB) oder archive.org.
+2. Das Werk ist **gemeinfrei**: Alle Bearbeiter sind vor 1956 gestorben.
+3. Es gibt **keine moderne Online-Edition**.
+
+Stand: **24 Werke, 68 Bände, 42 948 Seiten** (`config/works.tsv`, `config/sources.tsv`, `config/inventory.tsv`).
+Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert Fehler 500.
+
+| Welle | Werke | Bände | Seiten | Quelle |
+|---|---|---:|---:|---|
+| **1** (Pilot) | Regesten der Archive (Mohr; darin Einsiedeln, Kappel, Interlaken und die Berner Klöster, Rapperswil, Schanfigg, Pfäfers/Sargans, Fraubrunnen, Kreuzlingen, Disentis), Hidber, Justinger, Anshelm, Tschudi (Iselin), Steck/Tobler | 13 | 8 909 | e-rara |
+| **2** | Trouillat, UB Basel 1–5, 7, 8, Herrgott, Lichnowsky, Kopp, Blumer, UB St. Gallen 1–2, REC 1, Thommen 2–4 | 27 | 18 188 | e-rara, MDZ, archive.org |
+| **3** | UB Basel-Landschaft, Neugart, Strickler (Reformation), Egli, Basler Chroniken 1–7, Fürstenb. UB, Weech, Mohr CD 1, Reg. Habsb. | 28 | 15 851 | MDZ, archive.org |
+
+**Warum Welle 1 zuerst:**
+- Diese Werke werden am häufigsten zitiert (Regesten der Archive rund 980-mal unter sechs Siglen, Anshelm 713,
+  Tschudi 669, Hidber 190).
+- Die Vorlagen kommen von e-rara, in Bildgrösse und Gliederung so wie beim FRB.
+- Die Werke sind klar gemeinfrei.
+- Mit Regest, Chronik, Akten und Fraktur (Tschudi) sind alle Profile einmal dabei.
+
+**Ausgeschlossen, mit Grund:**
+
+| Werk | Grund |
+|---|---|
+| Helvetik (Strickler/Rufer, ASHR) | vom Bundesarchiv bereits digitalisiert und durchsuchbar; Bd. 12–16 bis 2040 geschützt |
+| Bündner UB | frei als PDF beim Staatsarchiv GR und geschützt |
+| Chartularium Sangallense | geschützt, Bd. III auf Monasterium.net |
+| Wirtembergisches UB | WUB online (Landesarchiv BW) |
+| Tschudi, QSG NF; UB Zug; UB Zürich 12–13; UB St. Gallen 6; Reg. Habsb. I | geschützt |
+| Appenzeller UB | gemeinfrei, aber kein Digitalisat gefunden |
+| Thurgauisches UB | eigene Analyse: `~/Documents/EA/UBTG_Projektanalyse.md` (nur PDFs, Bd. 4–8 geschützt) |
+| UB Zürich 1–11 | das meistzitierte Werk (2 128 Verweise), Scans aber verstreut (BSB, Google, Hathi), kein geschlossener IIIF-Satz; eigene Klärung (§7) |
+
+**Lücken, die später zu füllen sind:**
+- UB Basel 6, 9–11; Lichnowsky 4; Kopp 2; Thommen 1 und 5; Strickler 1, 3, 4; REC 2–5; UB St. Gallen 3–5; Blumer 2
+  (vermutlich unvollständig).
+- Beromünster (Geschichtsfreund-Beilage, e-periodica, eigener Bildweg nötig).
+- Die Bandzuordnung der archive.org- und einiger MDZ-Objekte ist beim ersten Blick auf das Titelblatt zu bestätigen.
+
+## 2. Architektur
+
+**Ein Repo** (`swiss-materials-reread`) für Code, Konfiguration und Website (Pages aus `/docs`), wie beim FRB.
+`smr` ist das Paket; es ist von `frb_print` abgeleitet, aber auf viele Werke ausgelegt:
+
+| Stufe | Modul | Herkunft | Stand |
+|---|---|---|---|
+| 0 Inventar | `iiif`, `inventory` | frb_print, erweitert auf drei Anbieter (IIIF Presentation 2 und 3) | **fertig** |
+| 1 Seiten-OCR | `ocr`, `loops` | frb_print; ein Prompt je Profil (`urkunden`, `regesten`, `chronik`, `akten`) mit Titel, Schrift und Sprachen aus `works.tsv`; gleiche Blocklabels | **gebaut, nicht gelaufen** |
+| 2 Gliederung | `structure` | frb_print; bei e-rara die `structures` des Manifests (Mohr: ein Heft je Archiv), sonst aus Kolumnentiteln und Überschriften | offen |
+| 3 Stücke | `segment`, `dates` | frb_print; Stück = Urkunde, Regest oder Akte mit Nummer, Datum, Regest, Überlieferung, Text; Chroniken = Kapitel | offen |
+| 4 TEI | `tei` | ssrq_print/ea_print | offen |
+| 5 Register | `indices` | frb_print §3a; Seite → Stück | offen |
+| 6 Verknüpfung | `places`, `persons` | frb_print (Wikidata/HLS), SSRQ-Personen | offen |
+| 7 Verweise | im Verweisnetz | `vernetzte-vormoderne`: neue Edition `smr`, Werke in `werke.tsv` zielen auf Stücke statt auf PDFs | offen |
+| 8 Site | `site` | frb_print/ssrq_print_pages (vs-base.css) | offen |
+
+**Kennungen:**
+- Stück: `<werk>-<band>-<nr>`, z. B. `hidber-1-1234`, `mohrreg-1-einsiedeln-56`. Bei Werken mit durchlaufender
+  Nummer wie Hidber fällt der Band weg.
+- Seite: der Canvas-Index im Manifest. Die gedruckte Seitenzahl wird aus dem Kolumnentitel gewonnen; sie ist das
+  Bindeglied zu den Zitaten («Hidber II, Nr. 1234», «Anshelm IV 138»).
+
+**Website:**
+- Eine Startseite «Medieval and Early Modern Swiss Materials (reread)» mit den Werken als Kacheln.
+- Je Werk eine Seite mit den Bänden und Stücken, je Stück eine Seite mit Regest, Text, Überlieferung, Scan-Link
+  (IIIF-Viewer der Bibliothek) und den Verweisen aus dem Verweisnetz.
+- Ein gemeinsames Personen- und Ortsregister über alle Werke.
+- Rahmen und Gestaltung wie die vier bisherigen Seiten.
+- Die Scans werden nicht weitergegeben; die Seite verlinkt die Bibliotheken.
+
+## 3. Phasen
+
+| Phase | Was | Abnahme |
+|---|---|---|
+| **P0** Einrichten | Repo, Auswahl, Inventar, OCR-Gerüst | **erledigt 18.12.2026** (6 Tests) |
+| **P1** Probe | 72 Seiten (`config/p1_sample.tsv`, je Werk 3 Seiten aus dem Rumpf des ersten Bandes) in `w1600` und nativ; Fraktur (Tschudi, Kopp) und Französisch (Trouillat) gezielt ansehen | Bildbreite, Fehlerbild je Profil, Prompt `smr-v2` |
+| **P2** Gliederung | Deckel und Leerseiten aus den Manifest-`structures` (e-rara) bzw. per Bildanteil (MDZ/archive) überspringen; Registerseiten markieren | `page_map` je Band |
+| **P3** Vollauf Welle 1 | 8 909 Seiten über die Vorrang-Steuerung | alle Seiten `ok` |
+| **P4** Stücke, TEI, Site Welle 1 | Hidber und Regesten der Archive zuerst (Regestenprofil, am einfachsten zu gliedern) | 50 Stücke von Hand richtig; Site öffentlich |
+| **P5** Verweisnetz | `werke.tsv` → Stückanker; SSRQ-`ref_konkordanz` → Stücke | Links aus SSRQ/QW auf Stücke |
+| **P6** Wellen 2 und 3 | wie P1–P5 | |
+
+**Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
+- Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
+- Alle drei Wellen: 42 948 Seiten, 2–3 Wochen Lauf in Abschnitten.
+- Die Läufe gehen immer hinter SSRQ, Telefonbüchern und Vernetzter Schweiz (`ea-gpu-priority`).
+
+## 4. Risiken
+
+- **Fraktur** (Tschudi 1734, Kopp 1835, vermutlich Lichnowsky): qwen3.8 hat Fraktur bisher nur in der EA gesehen.
+  P1 entscheidet, ob ein eigener Prompt oder ein anderes Modell nötig ist.
+- **Bildqualität der MDZ-Scans** (oft 1 500 px breit, Google-Scans): eher EA-Lage als FRB-Lage.
+- **Sammelbände ohne Gliederung:** Trouillat kommt mit 4 700 Seiten in einem Manifest, Steck/Tobler in einem. Die
+  Bandgrenzen müssen aus den Titelblättern kommen.
+- **Gleiche Stücke in mehreren Werken:** Hidber verweist auf die Drucke, Mohrs Regesten teilen Stücke mit dem UB
+  St. Gallen. Das ist eine Chance für Konkordanzen, aber Ursache von Doppeltreffern im Register.
+- **Rechte:** REC 1 (Ladewig †1940; Mitbearbeiter Müller unklar) und Reg. Habsb. II/1 (Bearbeiter unklar) stehen
+  auf `prüfen`, bis die Todesjahre feststehen.
+- **e-rara-Last:** höfliche Anfragen; Bilder werden einmal geholt und zwischengespeichert.
+
+## 5. Offene Entscheide
+
+1. Repo-Name und Sichtbarkeit: lokal angelegt als `swiss-materials-reread`, noch nicht auf GitHub.
+2. Reihenfolge innerhalb von Welle 1 (Vorschlag: Hidber, Regesten der Archive, Justinger, Anshelm, Steck/Tobler, Tschudi).
+3. Wird das FRB später in diese Website eingebunden (als Werk `frb`) oder bleibt es eigenständig und nur verlinkt?
+4. Gehört das UB Zürich hierher? Dafür bräuchte es eine Klärung mit dem Staatsarchiv Zürich (Scans, Rechte Bd. 12–13).
+
+## 6. Befehle
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+.venv/bin/python -m smr.inventory              # Manifeste holen → config/inventory.tsv
+.venv/bin/python -m smr.ocr init               # Seiten in data/pages.db registrieren
+.venv/bin/python -m smr.ocr sample             # P1-Stichprobe
+set -a && . ~/.gpustack.env && set +a
+.venv/bin/python -m smr.ocr trial --variant w1600   # P1 (nur mit Freigabe, GPU-Vorrang beachten)
+```

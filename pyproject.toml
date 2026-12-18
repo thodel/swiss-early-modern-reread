@@ -1,0 +1,19 @@
+[project]
+name = "swiss-materials-reread"
+version = "0.1.0"
+description = "Medieval and Early Modern Swiss Materials (reread): charter editions, regest works and chronicles re-read from IIIF scans into TEI, one site"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "lxml>=5", "rapidfuzz>=3", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 120
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["smr"]
