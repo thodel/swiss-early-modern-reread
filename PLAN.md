@@ -116,7 +116,7 @@ Daraus folgt:
 | **P0** Einrichten | Repo, Auswahl, Inventar, OCR-Gerüst | **erledigt 18.12.2026** (6 Tests) |
 | **P1** Probe | 72 Seiten (`config/p1_sample.tsv`, je Werk 3 Seiten aus dem Rumpf des ersten Bandes) in `w1600` und nativ; Fraktur (Tschudi, Kopp) und Französisch (Trouillat) gezielt ansehen | Bildbreite, Fehlerbild je Profil, Prompt `smr-v2` |
 | **P2** Gliederung | Deckel und Leerseiten aus den Manifest-`structures` (e-rara) bzw. per Bildanteil (MDZ/archive) überspringen; Registerseiten markieren | **erledigt 19.12.2026** (s. unten) |
-| **P3** Vollauf Welle 1 | 8 909 Seiten über die Vorrang-Steuerung | alle Seiten `ok` |
+| **P3** Vollauf Welle 1 | 8 909 Seiten über die Vorrang-Steuerung (`Yield` aus ea_print: 1 Arbeiter bei laufendem Vorrang-Job aus `config/priority.tsv`, sonst 2 am Tag, 4 nachts) | **gestartet 19.12.2026 22:08** (`scripts/run_wave.sh 1`, Log `data/wave1.log`) |
 | **P4** Stücke, TEI, Site Welle 1 | Hidber und Regesten der Archive zuerst (Regestenprofil, am einfachsten zu gliedern) | 50 Stücke von Hand richtig; Site öffentlich |
 | **P5** Verweisnetz | `werke.tsv` → Stückanker; SSRQ-`ref_konkordanz` → Stücke | Links aus SSRQ/QW auf Stücke |
 | **P6** Wellen 2 und 3 | wie P1–P5 | |

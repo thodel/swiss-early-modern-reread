@@ -18,6 +18,7 @@ import argparse
 import base64
 import csv
 import io
+import os
 import re
 import sqlite3
 import sys
@@ -331,6 +332,74 @@ def _column_images(v: str, p: int, width: int) -> list[tuple[bytes, int, int]]:
     return out
 
 
+class Yield:
+    """SSRQ, the phone books and Vernetzte Schweiz have priority on GPUStack, which has no priorities of its own,
+    so this run gives way (as ea_print, 20.11.2026):
+      a priority job runs on tei (config/priority.tsv, pgrep -f)  -> SMR_WORKERS_YIELD (1)
+      none, 23–7 h                                                -> SMR_WORKERS_NIGHT (4)
+      none, by day                                                -> SMR_WORKERS_DAY (2)
+    and halves that when its own median latency rises above 1.5× the baseline (the first 20 pages).
+    The limit is re-read every 60 s, so it follows the other jobs without a restart."""
+
+    def __init__(self, cap: int):
+        self.cap = cap
+        self.cond = threading.Condition()
+        self.active = 0
+        self.lat: list[float] = []
+        self.base: float | None = None
+        self._limit, self._at, self.reason = 1, 0.0, ""
+        pf = config.CONFIG_DIR / "priority.tsv"
+        self.patterns = [r for r in csv.DictReader(pf.open(), delimiter="\t")] if pf.exists() else []
+
+    def busy(self) -> list[str]:
+        import subprocess
+        hits = []
+        for r in self.patterns:
+            out = subprocess.run(["pgrep", "-f", r["pattern"]], check=False, capture_output=True, text=True).stdout.split()
+            if [x for x in out if int(x) != os.getpid()]:
+                hits.append(r["project"])
+        return sorted(set(hits))
+
+    def limit(self) -> int:
+        if time.time() - self._at < 60:
+            return self._limit
+        busy = self.busy()
+        h = time.localtime().tm_hour
+        if busy:
+            n, why = int(os.environ.get("SMR_WORKERS_YIELD", "1")), "Vorrang: " + ", ".join(busy)
+        elif h >= 23 or h < 7:
+            n, why = int(os.environ.get("SMR_WORKERS_NIGHT", "4")), "Nacht"
+        else:
+            n, why = int(os.environ.get("SMR_WORKERS_DAY", "2")), "Tag"
+        if self.base and len(self.lat) >= 10:
+            med = sorted(self.lat[-20:])[len(self.lat[-20:]) // 2]
+            if med > 1.5 * self.base:
+                n, why = max(1, n // 2), why + f", Latenz {med:.0f}s > 1.5×{self.base:.0f}s"
+        n = min(n, self.cap)
+        if (n, why) != (self._limit, self.reason):
+            print(f"[{time.strftime('%H:%M:%S')}] Arbeiter {n} ({why})", flush=True)
+        self._limit, self._at, self.reason = n, time.time(), why
+        return n
+
+    def __enter__(self):
+        with self.cond:
+            while self.active >= self.limit():
+                self.cond.wait(timeout=30)
+            self.active += 1
+
+    def __exit__(self, *exc):
+        with self.cond:
+            self.active -= 1
+            self.cond.notify_all()
+
+    def seen(self, seconds: float | None):
+        if seconds:
+            self.lat.append(seconds)
+            if self.base is None and len(self.lat) >= 20:
+                self.base = sorted(self.lat)[10]
+
+
+
 # P1 decision (PLAN.md §3): Tschudi in columns with smr-v2; every other work whole pages with smr-v1.
 RUN_SETTINGS = {"tschudi": ("c1600", "smr-v2")}
 BLANK_INK = 0.002   # P2: below this share of edge pixels a page is blank (blank pages <= 0.0007, text >= 0.04)
@@ -402,7 +471,7 @@ def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, version
 
 
 def cmd_run(con, work: str | None, limit: int | None, workers: int, variant: str | None = None,
-            max_attempts: int = 3) -> None:
+            max_attempts: int = 3, wave: int | None = None) -> None:
     """Read pending pages. Variant and prompt per work from RUN_SETTINGS (default w1600, smr-v1), unless --variant.
     Blank pages are recognised from the image and get status 'blank' without a model call."""
     q = "SELECT volume, page, work, attempts FROM pages WHERE status IN ('pending','error','truncated') AND attempts<?"
@@ -410,15 +479,24 @@ def cmd_run(con, work: str | None, limit: int | None, workers: int, variant: str
     if work:
         q += " AND work=?"
         args.append(work)
+    if wave:
+        ws = [k for k, w in works().items() if w["welle"] == str(wave)]
+        q += f" AND work IN ({','.join('?' * len(ws))})"
+        args += ws
     todo = con.execute(q + " ORDER BY volume, page" + (f" LIMIT {int(limit)}" if limit else ""), args).fetchall()
-    print(f"{len(todo)} pages, {workers} workers, {config.OCR_MODEL}", flush=True)
+    print(f"{len(todo)} pages, at most {workers} workers (Yield gate), {config.OCR_MODEL}", flush=True)
     cl = client()
+    gate = Yield(workers)
+    done, t0 = [0], time.time()
 
     def one(v, p, wk, att):
         var, version = RUN_SETTINGS.get(wk, ("w1600", "smr-v1"))
         var = variant or var
         try:
-            res = read_page(cl, v, p, wk, var, version, attempt=att, skip_blank=True)
+            with gate:
+                res = read_page(cl, v, p, wk, var, version, attempt=att, skip_blank=True)
+            if res["status"] != "blank":
+                gate.seen(res["seconds"])
             err = None
         except Exception as e:  # noqa: BLE001
             res, err = {"status": "error", "text": None, "finish": None, "seconds": None, "version": version,
@@ -430,11 +508,16 @@ def cmd_run(con, work: str | None, limit: int | None, workers: int, variant: str
                         (res["status"], res["text"], config.OCR_MODEL, res["version"], var, res["finish"],
                          res["prompt_tokens"], res["completion_tokens"], res["seconds"], err, v, p))
             con.commit()
-        return v, p, res["status"]
+            done[0] += 1
+            n = done[0]
+        if res["status"] not in ("ok", "blank") or n % 25 == 0 or n == len(todo):
+            rate = n / max(time.time() - t0, 1) * 3600
+            print(f"[{time.strftime('%H:%M:%S')}] {n}/{len(todo)} {rate:.0f} p/h  {v} {p} {res['status']}"
+                  + (f"  {err}" if err else ""), flush=True)
 
     with ThreadPoolExecutor(workers) as ex:
         for f in as_completed([ex.submit(one, *t) for t in todo]):
-            print(*f.result(), flush=True)
+            f.result()
 
 
 def cmd_status(con) -> None:
@@ -458,7 +541,8 @@ def main(argv: list[str] | None = None) -> None:
     r = sub.add_parser("run")
     r.add_argument("--work")
     r.add_argument("--limit", type=int)
-    r.add_argument("--workers", type=int, default=config.WORKERS)
+    r.add_argument("--workers", type=int, default=4, help="upper bound; the Yield gate sets the actual number")
+    r.add_argument("--wave", type=int)
     r.add_argument("--variant", help="override RUN_SETTINGS (default per work)")
     sub.add_parser("status")
     a = ap.parse_args(argv)
@@ -467,7 +551,7 @@ def main(argv: list[str] | None = None) -> None:
     con = connect()
     {"init": lambda: cmd_init(con), "status": lambda: cmd_status(con),
      "trial": lambda: cmd_trial(con, a.sample, a.variant, a.model, a.workers, a.prompt),
-     "run": lambda: cmd_run(con, a.work, a.limit, a.workers, a.variant)}[a.cmd]()
+     "run": lambda: cmd_run(con, a.work, a.limit, a.workers, a.variant, wave=a.wave)}[a.cmd]()
 
 
 if __name__ == "__main__":
