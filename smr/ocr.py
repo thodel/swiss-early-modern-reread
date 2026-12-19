@@ -77,6 +77,22 @@ Two-column pages: transcribe the whole left column first, then the whole right c
 Transcribe every printed line exactly once, top to bottom. Never repeat a block, never add text that is not printed.
 Output only the labelled transcription."""
 
+# smr-v2 (P1, 19.12.2026): blackletter letter forms, old spelling, marginalia, runs of dots; column pictures.
+FRAKTUR_V2 = """Blackletter (Fraktur) needs care. Tell apart the letters that look alike: long s (ſ) and f (f has a
+crossbar through the stem), k and f, R and K, M and W, B and V, h and b, n and u, r and x, c and e. Capital I and J are
+one letter in Fraktur: write J where the print has it ("Jr", "Jren", "Jnen"). A small e above a vowel is the umlaut:
+write ä, ö, ü. Abbreviation ꝛc. stays "ꝛc."."""
+OLD_SPELLING_V2 = """The spelling is old and inconsistent; keep it letter by letter: "Jren" is not "Ihren", "Jr" is not
+"Ihr", "gabend" is not "gaben", "si" is not "sie", "ouch", "uff", "wurdent", "Statt" stay as printed."""
+# Only for chronicles: on register pages (Mohr CD I, p. 361) this rule drove the model into a loop of numbers.
+MARGIN_V2 = """- Marginal notes and marginal years (for example "ANNO DOMINI 1443" beside the text): one ⟦m:…⟧ at the start
+  of the text line they stand beside, the note's words joined by spaces; never as [HEADER] or [HEADING].
+"""
+RULES_V2 = """- Runs of dots or spaced points of any length (leaders, gaps in a seal legend, omissions): one single " … ".
+  Never write more than three dots in a row."""
+COLUMN_V2 = """The picture shows the {which} column of a two-column page (with a strip of the margin or the other
+column): transcribe ONLY that column, top to bottom; marginal notes beside it belong to it."""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pages (
   volume TEXT NOT NULL, page INTEGER NOT NULL, work TEXT,
@@ -112,11 +128,54 @@ def inventory() -> list[dict]:
     return _tsv(config.INVENTORY_TSV)
 
 
-def prompt_for(work: str) -> tuple[str, str]:
+def prompt_for(work: str, version: str = PROMPT_VERSION, column: str | None = None) -> tuple[str, str]:
     w = works()[work]
     langs = ", ".join(LANG.get(x, x) for x in w["sprachen"].split(","))
-    return PROMPT_VERSION, PROMPT.format(titel=w["titel"], layout=" ".join(LAYOUT[w["profil"]].split()),
-                                         typeface=TYPE[w["schrift"]], langs=langs)
+    text = PROMPT.format(titel=w["titel"], layout=" ".join(LAYOUT[w["profil"]].split()),
+                         typeface=TYPE[w["schrift"]], langs=langs)
+    if version == "smr-v1":
+        return version, text
+    if version != "smr-v2":
+        raise ValueError(version)
+    if w["schrift"] == "fraktur":
+        text = text.replace(TYPE["fraktur"], TYPE["fraktur"] + " " + FRAKTUR_V2)
+        text = text.replace("expand abbreviations or complete anything.",
+                            "expand abbreviations or complete anything. " + OLD_SPELLING_V2)
+    text = text.replace('- Dot leaders: one single " … ".\n',
+                        (MARGIN_V2 if w["profil"] == "chronik" else "") + RULES_V2 + "\n")
+    if column:
+        text = text.replace(
+            "The picture shows one page, sometimes with a strip of the neighbouring page or the binding: transcribe "
+            "ONLY the page\nthat fills the picture.", COLUMN_V2.format(which=column))
+        text = text.replace("Two-column pages: transcribe the whole left column first, then the whole right column.\n", "")
+    return version, text
+
+
+def split_columns(img: bytes) -> list[bytes]:
+    """Cut a two-column page at its gutter, searched in the middle 16 % of the width; [left, right].
+    The gutter is where the ink density (over ~20 px) is lowest; the cut is made only if that density is below half
+    the median there, else (single-column pages, prefaces) [img] unchanged. P1: separates Tschudi's two-column pages
+    (0.18, 0.40) from its preface (0.74)."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(io.BytesIO(img))
+    a = np.asarray(im, dtype=np.float32)
+    h, w = a.shape
+    band = a[int(h * .15):int(h * .9)]
+    ink = (band < np.percentile(band, 5) + 40).mean(axis=0)
+    k = max(5, w // 150)
+    dens = np.convolve(ink, np.ones(k) / k, "same")
+    lo, hi = int(w * .42), int(w * .58)
+    x = lo + int(dens[lo:hi].argmin())
+    if dens[x] >= .5 * np.median(dens[lo:hi]):
+        return [img]
+    pad = int(w * .01)
+    out = []
+    for box in ((0, 0, min(w, x + pad), h), (max(0, x - pad), 0, w, h)):
+        buf = io.BytesIO()
+        im.crop(box).save(buf, "JPEG", quality=92)
+        out.append(buf.getvalue())
+    return out
 
 
 def pages_of(volume: str) -> list[iiif.Page]:
@@ -258,25 +317,54 @@ def _work_of(volume: str) -> str:
     return next(r["work"] for r in inventory() if r["volume"] == volume)
 
 
-def cmd_trial(con, sample: Path, variant: str, model: str, workers: int) -> None:
-    done = {(v, p) for v, p in con.execute("SELECT volume, page FROM trials WHERE variant=? AND status='ok'", (variant,))}
+def _column_images(v: str, p: int, width: int) -> list[tuple[bytes, int, int]]:
+    from PIL import Image
+    img, _, _, _ = page_image(v, p, "w10000")
+    out = []
+    for part in split_columns(img):
+        im = Image.open(io.BytesIO(part))
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=92)
+        out.append((buf.getvalue(), im.width, im.height))
+    return out if len(out) == 2 else [out[0]]
+
+
+def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, version: str = PROMPT_VERSION) -> None:
+    """Read the sample pages. variant w<N>: whole page N px wide; c<N>: the two columns separately, each <= N px.
+    The trial row's variant is '<variant>' for smr-v1 and '<variant>+<version>' otherwise."""
+    key = variant if version == "smr-v1" else f"{variant}+{version}"
+    done = {(v, p) for v, p in con.execute("SELECT volume, page FROM trials WHERE variant=? AND status='ok'", (key,))}
     jobs = [(r["volume"], int(r["page"])) for r in _tsv(sample) if (r["volume"], int(r["page"])) not in done]
-    print(f"{len(jobs)} pages to read ({len(done)} already ok)", flush=True)
+    print(f"{len(jobs)} pages to read ({len(done)} already ok), {key}", flush=True)
     cl = client()
 
     def one(v, p):
-        version, prompt = prompt_for(_work_of(v))
         try:
-            img, mime, w, h = page_image(v, p, variant)
+            if variant.startswith("c"):
+                cols = _column_images(v, p, int(variant[1:]))
+                names = ("left", "right") if len(cols) == 2 else (None,)
+                parts = [(img, "image/jpeg", w, h, col) for (img, w, h), col in zip(cols, names)]
+            else:
+                img, mime, w, h = page_image(v, p, variant)
+                parts = [(img, mime, w, h, None)]
         except Exception as e:  # noqa: BLE001 - one unreachable image must not stop the sample
             return v, p, f"error: {type(e).__name__}", None
-        res = ocr_image(cl, img, mime, prompt, model)
+        rs = []
+        for img, mime, w, h, col in parts:
+            prompt_version, prompt = prompt_for(_work_of(v), version, col)
+            rs.append(ocr_image(cl, img, mime, prompt, model))
+        bad = [r["status"] for r in rs if r["status"] != "ok"]
+        res = {"status": bad[0] if bad else "ok", "text": "\n\n".join(r["text"] or "" for r in rs),
+               "finish": ",".join(str(r["finish"]) for r in rs),
+               **{k: sum(r[k] or 0 for r in rs) for k in ("prompt_tokens", "completion_tokens", "seconds")}}
         with _lock:
             con.execute("INSERT OR REPLACE INTO trials VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))",
-                        (v, p, variant, model, res["status"], res["text"], version, res["finish"], w, h,
-                         res["prompt_tokens"], res["completion_tokens"], res["seconds"], None))
+                        (v, p, key, model, res["status"], res["text"], prompt_version, res["finish"], parts[0][2],
+                         parts[0][3], res["prompt_tokens"], res["completion_tokens"], round(res["seconds"], 1), None))
             con.commit()
-        return v, p, res["status"], res["seconds"]
+        return v, p, res["status"], round(res["seconds"], 1)
 
     with ThreadPoolExecutor(workers) as ex:
         for f in as_completed([ex.submit(one, v, p) for v, p in jobs]):
@@ -333,6 +421,7 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("--variant", default="w1600")
     t.add_argument("--model", default=config.OCR_MODEL)
     t.add_argument("--workers", type=int, default=1)
+    t.add_argument("--prompt", default=PROMPT_VERSION, choices=["smr-v1", "smr-v2"])
     r = sub.add_parser("run")
     r.add_argument("--work")
     r.add_argument("--limit", type=int)
@@ -344,7 +433,7 @@ def main(argv: list[str] | None = None) -> None:
         return cmd_sample(a.per_work, a.out)
     con = connect()
     {"init": lambda: cmd_init(con), "status": lambda: cmd_status(con),
-     "trial": lambda: cmd_trial(con, a.sample, a.variant, a.model, a.workers),
+     "trial": lambda: cmd_trial(con, a.sample, a.variant, a.model, a.workers, a.prompt),
      "run": lambda: cmd_run(con, a.work, a.limit, a.workers, a.variant)}[a.cmd]()
 
 

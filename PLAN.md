@@ -148,7 +148,28 @@ Daraus folgt:
   falls Fraktur) braucht es einen eigenen Prompt (`smr-v2`: Schreibweise nicht modernisieren, ſ beibehalten,
   Spalten getrennt) und eine kleine Handtranskription von 3–5 Seiten, um ihn zu messen. Als Ausweg bleibt ein
   ATR-Modell für Fraktur (asteraix/UBELIX).
-- **Offen in P1:** Prompt `smr-v2` für Fraktur und Registerseiten schreiben und an derselben Stichprobe messen.
+- **Prompt `smr-v2` und Spaltenschnitt (19.12.2026).** Messlatte: 64 Zeilen Tschudi von Hand am Scan abgeschrieben
+  (`config/gold/`), Zeichenfehlerrate (CER) mit `scripts/p1_gold.py`.
+
+  | Tschudi | w1600 v1 | w4000 v1 | w1600 v2 | c1600 v1 | **c1600 v2** |
+  |---|---|---|---|---|---|
+  | S. 1113 (44 Zeilen) | 3,5 % | 3,1 % | 3,5 % | 3,2 % | **2,5 %** |
+  | S. 339 (20 Zeilen) | 5,3 % | 3,2 % | 4,9 % | 3,4 % | **3,6 %** |
+
+  - `c1600`: zweispaltige Seiten am Steg schneiden, jede Spalte für sich lesen (`split_columns`; schneidet nur, wenn
+    der Steg deutlich leer ist, die einspaltige Vorrede bleibt ganz). Das bringt am meisten; v2 dazu hilft auf
+    S. 1113 nochmals.
+  - v2 enthält: Fraktur-Verwechslungen und I/J (nur Fraktur-Werke), Beispiele zur alten Schreibweise, Randnotizen
+    als ⟦m:…⟧ (nur Chroniken: auf der Registerseite Mohr CD I, S. 361 trieb diese Regel das Modell
+    reproduzierbar in eine Zahlenschleife), Punktreihen höchstens drei Punkte.
+  - Verworfen: «ſ nie als f» liess Mohr CD (Antiqua mit langem ſ) gerade ſ als f lesen («difem», «probft»).
+  - Kopp (Fraktur, einspaltig): v2 ändert viel, aber nicht klar zum Besseren (richtig «vorgesetzten», falsch
+    «Eigenthum» für «Eigenschaft»). Für eine Entscheidung fehlt eine Handabschrift von Kopp.
+  - Weech I, S. 456 (Siegelumschrift mit Punktreihen) bricht in allen Varianten in eine Punktschleife; solche
+    Seiten kommen auf eine Liste für Handkorrektur, der Vollauf versucht sie einmal mit Temperatur 0,3.
+- **Entscheid für den Vollauf:** Tschudi mit `c1600` und `smr-v2`; alle anderen Werke `w1600` mit `smr-v1`, bis
+  eine Handabschrift von Kopp (und eine Antiqua-Seite) zeigt, dass v2 dort nicht schadet. Zeitbedarf `c1600`:
+  zwei Aufrufe je Seite, rund 60 s statt 45 s.
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
