@@ -259,12 +259,17 @@ def _work_of(volume: str) -> str:
 
 
 def cmd_trial(con, sample: Path, variant: str, model: str, workers: int) -> None:
-    jobs = [(r["volume"], int(r["page"])) for r in _tsv(sample)]
+    done = {(v, p) for v, p in con.execute("SELECT volume, page FROM trials WHERE variant=? AND status='ok'", (variant,))}
+    jobs = [(r["volume"], int(r["page"])) for r in _tsv(sample) if (r["volume"], int(r["page"])) not in done]
+    print(f"{len(jobs)} pages to read ({len(done)} already ok)", flush=True)
     cl = client()
 
     def one(v, p):
         version, prompt = prompt_for(_work_of(v))
-        img, mime, w, h = page_image(v, p, variant)
+        try:
+            img, mime, w, h = page_image(v, p, variant)
+        except Exception as e:  # noqa: BLE001 - one unreachable image must not stop the sample
+            return v, p, f"error: {type(e).__name__}", None
         res = ocr_image(cl, img, mime, prompt, model)
         with _lock:
             con.execute("INSERT OR REPLACE INTO trials VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))",

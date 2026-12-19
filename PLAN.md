@@ -121,6 +121,23 @@ Daraus folgt:
 | **P5** Verweisnetz | `werke.tsv` → Stückanker; SSRQ-`ref_konkordanz` → Stücke | Links aus SSRQ/QW auf Stücke |
 | **P6** Wellen 2 und 3 | wie P1–P5 | |
 
+**P1-Ergebnis `w1600` (18./19.12.2026):** 72 Seiten, 71 brauchbar, 22,6 s und 1 066 Ausgabetokens je Seite
+(1 Arbeiter). Auswertung mit `scripts/p1_analysis.py`, Textauszug in `out/p1_w1600.md`.
+- **Antiqua, Latein und Deutsch** (Kopp, Trouillat, Lichnowsky, Hidber, UB SG, UB BS u. a.): beim Durchlesen
+  kaum Fehler; Kopfzeilen, Nummern, Daten und Archivangaben landen in den richtigen Blöcken.
+- **Fraktur (Tschudi 1734):** lesbar, aber mit den typischen Verwechslungen k/f, R/K, h/S («Käten» für Räten,
+  «Sarfommen» für harkommen, «Unmann» für Ammann). Die Marginalien «ANNO DOMINI» stehen im HEADER. Vor dem
+  Vollauf Tschudi von Hand gegen das Bild prüfen; eventuell eigener Fraktur-Prompt oder breitere Bilder.
+- **Register- und Inhaltsseiten mit Leitpunkten** können das Modell in eine Punktschleife treiben (Weech 1, S. 456,
+  zweimal). Die Schleifenerkennung fängt das ab; in P2 solche Seiten markieren und mit eigenem Prompt lesen.
+- **Fehler beim Bildabruf** (e-rara 503) haben den ersten Lauf abgebrochen; `trial` fängt sie jetzt je Seite ab und
+  überspringt schon gelesene Seiten.
+- **Labels in derselben Zeile** («[HEADER] Drittes Buch. 147»): kommen vor, der spätere Parser muss sie annehmen.
+- Langsam sind die dichten Regestenwerke (Mohr Regesten 44 s, Reg. Habsb. 39 s, Tschudi 41 s): für den Vollauf mit
+  rund 30 s je Seite rechnen, nicht mit den FRB-Werten.
+- **Offen in P1:** Vergleich mit der nativen Bildgröße (nur Tschudi, Weech, MDZ-Scans nötig) und Entscheid über
+  Prompt `smr-v2`.
+
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
 - Alle drei Wellen: 42 948 Seiten, 2–3 Wochen Lauf in Abschnitten.
