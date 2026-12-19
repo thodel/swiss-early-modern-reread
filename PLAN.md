@@ -135,8 +135,20 @@ Daraus folgt:
 - **Labels in derselben Zeile** («[HEADER] Drittes Buch. 147»): kommen vor, der spätere Parser muss sie annehmen.
 - Langsam sind die dichten Regestenwerke (Mohr Regesten 44 s, Reg. Habsb. 39 s, Tschudi 41 s): für den Vollauf mit
   rund 30 s je Seite rechnen, nicht mit den FRB-Werten.
-- **Offen in P1:** Vergleich mit der nativen Bildgröße (nur Tschudi, Weech, MDZ-Scans nötig) und Entscheid über
-  Prompt `smr-v2`.
+- **Native Bildgröße (`w4000`, begrenzt auf die Scanbreite; 24 Seiten aus den 8 Werken mit Scans über 1 700 px,
+  `config/p1_native.tsv`, Vergleich mit `scripts/p1_compare.py`):** kein Gewinn, deshalb bleibt **`w1600`**.
+  - Antiqua (Fürstenberg, Neugart, REC, UB BS, UB SG, Weech): 0,88–0,99 gleich, die Unterschiede sind einzelne
+    Wörter in beide Richtungen; nativ ist im Mittel 40 % langsamer.
+  - Herrgott (Antiqua mit langem ſ): nativ liest ſ als f («profapia», «fimul»), schlechter.
+  - Tschudi, am Bild von S. 1113 geprüft: beide Varianten etwa gleich falsch. Nativ trifft einzelne Buchstaben
+    besser («Zweyter», «daß», «Ludwigen»), modernisiert aber («Jren» → «Ihren», «gabend» → «gaben») und lief auf
+    S. 726 bis an die Tokengrenze (8 192).
+  - Weech S. 456 bleibt in beiden Varianten eine Punktschleife.
+- **Folgerung für Fraktur:** Die Bildgröße hilft nicht. Für Tschudi (und Steck/Tobler, Kopp Geschichtsblätter,
+  falls Fraktur) braucht es einen eigenen Prompt (`smr-v2`: Schreibweise nicht modernisieren, ſ beibehalten,
+  Spalten getrennt) und eine kleine Handtranskription von 3–5 Seiten, um ihn zu messen. Als Ausweg bleibt ein
+  ATR-Modell für Fraktur (asteraix/UBELIX).
+- **Offen in P1:** Prompt `smr-v2` für Fraktur und Registerseiten schreiben und an derselben Stichprobe messen.
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
