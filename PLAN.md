@@ -169,7 +169,7 @@ Daraus folgt:
     Seiten kommen auf eine Liste für Handkorrektur, der Vollauf versucht sie einmal mit Temperatur 0,3.
 - **Entscheid für den Vollauf:** Tschudi mit `c1600` und `smr-v2`; alle anderen Werke `w1600` mit `smr-v1`, bis
   eine Handabschrift von Kopp (und eine Antiqua-Seite) zeigt, dass v2 dort nicht schadet. Zeitbedarf `c1600`:
-  zwei Aufrufe je Seite, rund 60 s statt 45 s.
+  zwei Aufrufe je Seite, 58 s statt 41 s (Mittel der 3 Tschudi-Seiten).
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
