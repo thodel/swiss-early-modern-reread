@@ -33,6 +33,7 @@ class Page:
     width: int
     height: int
     service: str
+    canvas: str = ""
 
 
 _client: httpx.Client | None = None
@@ -98,12 +99,14 @@ def pages(man: dict) -> list[Page]:
         for c in man["sequences"][0]["canvases"]:
             res = c["images"][0]["resource"]
             svc = _service(res["service"]) if "service" in res else res["@id"].split("/full/")[0]
-            out.append(Page(_label(c.get("label")), int(c.get("width") or 0), int(c.get("height") or 0), svc))
+            out.append(Page(_label(c.get("label")), int(c.get("width") or 0), int(c.get("height") or 0), svc,
+                            c.get("@id", "")))
     else:  # Presentation 3
         for c in man.get("items", []):
             body = c["items"][0]["items"][0]["body"]
             svc = _service(body["service"]) if "service" in body else body["id"].split("/full/")[0]
-            out.append(Page(_label(c.get("label")), int(c.get("width") or 0), int(c.get("height") or 0), svc))
+            out.append(Page(_label(c.get("label")), int(c.get("width") or 0), int(c.get("height") or 0), svc,
+                            c.get("id", "")))
     return out
 
 

@@ -1,0 +1,1423 @@
+volume	page	role	label	source
+ANSHELM_1	0	cover	Vorderdeckel	structures
+ANSHELM_1	1	cover	Vorderdeckel	structures
+ANSHELM_1	2	cover	Vorderdeckel	structures
+ANSHELM_1	3	cover	Vorderdeckel	structures
+ANSHELM_1	4	title	Titelblatt	structures
+ANSHELM_1	5	title	Titelblatt	structures
+ANSHELM_1	6	front	Zur Einleitung.	structures
+ANSHELM_1	7	front	Zur Einleitung.	structures
+ANSHELM_1	8	front	Zur Einleitung.	structures
+ANSHELM_1	9	front	Zur Einleitung.	structures
+ANSHELM_1	10	front	Zur Einleitung.	structures
+ANSHELM_1	11	front	Zur Einleitung.	structures
+ANSHELM_1	456	cover	Rückdeckel	structures
+ANSHELM_1	457	cover	Rückdeckel	structures
+ANSHELM_2	0	cover	Vorderdeckel	structures
+ANSHELM_2	1	cover	Vorderdeckel	structures
+ANSHELM_2	2	cover	Vorderdeckel	structures
+ANSHELM_2	3	cover	Vorderdeckel	structures
+ANSHELM_2	4	title	Titelblatt	structures
+ANSHELM_2	5	title	Titelblatt	structures
+ANSHELM_2	438	cover	Rückdeckel	structures
+ANSHELM_2	439	cover	Rückdeckel	structures
+ANSHELM_3	0	cover	Vorderdeckel	structures
+ANSHELM_3	1	cover	Vorderdeckel	structures
+ANSHELM_3	2	cover	Vorderdeckel	structures
+ANSHELM_3	3	cover	Vorderdeckel	structures
+ANSHELM_3	4	title	Titelblatt	structures
+ANSHELM_3	5	title	Titelblatt	structures
+ANSHELM_3	506	cover	Rückdeckel	structures
+ANSHELM_3	507	cover	Rückdeckel	structures
+ANSHELM_4	0	cover	Vorderdeckel	structures
+ANSHELM_4	1	cover	Vorderdeckel	structures
+ANSHELM_4	2	cover	Vorderdeckel	structures
+ANSHELM_4	3	cover	Vorderdeckel	structures
+ANSHELM_4	4	title	Titelblatt	structures
+ANSHELM_4	5	title	Titelblatt	structures
+ANSHELM_4	540	cover	Rückdeckel	structures
+ANSHELM_4	541	cover	Rückdeckel	structures
+ANSHELM_5	0	cover	Vorderdeckel	structures
+ANSHELM_5	1	cover	Vorderdeckel	structures
+ANSHELM_5	2	cover	Vorderdeckel	structures
+ANSHELM_5	3	cover	Vorderdeckel	structures
+ANSHELM_5	4	cover	Vorderdeckel	structures
+ANSHELM_5	5	cover	Vorderdeckel	structures
+ANSHELM_5	6	title	Titelblatt	structures
+ANSHELM_5	7	title	Titelblatt	structures
+ANSHELM_5	408	cover	Rückdeckel	structures
+ANSHELM_5	409	cover	Rückdeckel	structures
+ANSHELM_5	410	cover	Rückdeckel	structures
+ANSHELM_5	411	cover	Rückdeckel	structures
+ANSHELM_5	412	cover	Rückdeckel	structures
+ANSHELM_5	413	cover	Rückdeckel	structures
+ANSHELM_6	0	cover	Vorderdeckel	structures
+ANSHELM_6	1	cover	Vorderdeckel	structures
+ANSHELM_6	2	cover	Vorderdeckel	structures
+ANSHELM_6	3	cover	Vorderdeckel	structures
+ANSHELM_6	4	cover	Vorderdeckel	structures
+ANSHELM_6	5	cover	Vorderdeckel	structures
+ANSHELM_6	6	title	Titelblatt	structures
+ANSHELM_6	7	title	Titelblatt	structures
+ANSHELM_6	8	front	Einleitung.	structures
+ANSHELM_6	9	front	Einleitung.	structures
+ANSHELM_6	10	front	Einleitung.	structures
+ANSHELM_6	11	front	Einleitung.	structures
+ANSHELM_6	12	front	Einleitung.	structures
+ANSHELM_6	13	front	Einleitung.	structures
+ANSHELM_6	14	front	Einleitung.	structures
+ANSHELM_6	15	front	Einleitung.	structures
+ANSHELM_6	16	front	Einleitung.	structures
+ANSHELM_6	17	front	Einleitung.	structures
+ANSHELM_6	18	front	Einleitung.	structures
+ANSHELM_6	19	front	Einleitung.	structures
+ANSHELM_6	20	front	Einleitung.	structures
+ANSHELM_6	21	front	Einleitung.	structures
+ANSHELM_6	22	front	Einleitung.	structures
+ANSHELM_6	23	front	Einleitung.	structures
+ANSHELM_6	24	front	Einleitung.	structures
+ANSHELM_6	25	front	Einleitung.	structures
+ANSHELM_6	26	front	Einleitung.	structures
+ANSHELM_6	27	front	Einleitung.	structures
+ANSHELM_6	28	front	Einleitung.	structures
+ANSHELM_6	29	front	Einleitung.	structures
+ANSHELM_6	30	front	Einleitung.	structures
+ANSHELM_6	31	front	Einleitung.	structures
+ANSHELM_6	32	front	Einleitung.	structures
+ANSHELM_6	33	front	Einleitung.	structures
+ANSHELM_6	34	front	Einleitung.	structures
+ANSHELM_6	35	front	Einleitung.	structures
+ANSHELM_6	36	front	Einleitung.	structures
+ANSHELM_6	37	front	Einleitung.	structures
+ANSHELM_6	38	front	Einleitung.	structures
+ANSHELM_6	39	front	Einleitung.	structures
+ANSHELM_6	40	front	Einleitung.	structures
+ANSHELM_6	41	front	Einleitung.	structures
+ANSHELM_6	42	front	Einleitung.	structures
+ANSHELM_6	43	front	Einleitung.	structures
+ANSHELM_6	308	register	Register	structures
+ANSHELM_6	309	register	Register	structures
+ANSHELM_6	310	register	Register	structures
+ANSHELM_6	311	register	Register	structures
+ANSHELM_6	312	register	Register	structures
+ANSHELM_6	313	register	Register	structures
+ANSHELM_6	314	register	Register	structures
+ANSHELM_6	315	register	Register	structures
+ANSHELM_6	316	register	Register	structures
+ANSHELM_6	317	register	Register	structures
+ANSHELM_6	318	register	Register	structures
+ANSHELM_6	319	register	Register	structures
+ANSHELM_6	320	register	Register	structures
+ANSHELM_6	321	register	Register	structures
+ANSHELM_6	322	register	Register	structures
+ANSHELM_6	323	register	Register	structures
+ANSHELM_6	324	register	Register	structures
+ANSHELM_6	325	register	Register	structures
+ANSHELM_6	326	register	Register	structures
+ANSHELM_6	327	register	Register	structures
+ANSHELM_6	328	register	Register	structures
+ANSHELM_6	329	register	Register	structures
+ANSHELM_6	330	register	Register	structures
+ANSHELM_6	331	register	Register	structures
+ANSHELM_6	332	register	Register	structures
+ANSHELM_6	333	register	Register	structures
+ANSHELM_6	334	register	Register	structures
+ANSHELM_6	335	register	Register	structures
+ANSHELM_6	336	register	Register	structures
+ANSHELM_6	337	register	Register	structures
+ANSHELM_6	338	register	Register	structures
+ANSHELM_6	339	register	Register	structures
+ANSHELM_6	340	register	Register	structures
+ANSHELM_6	341	register	Register	structures
+ANSHELM_6	342	register	Register	structures
+ANSHELM_6	343	register	Register	structures
+ANSHELM_6	344	register	Register	structures
+ANSHELM_6	345	register	Register	structures
+ANSHELM_6	346	register	Register	structures
+ANSHELM_6	347	register	Register	structures
+ANSHELM_6	348	register	Register	structures
+ANSHELM_6	349	register	Register	structures
+ANSHELM_6	350	register	Register	structures
+ANSHELM_6	351	register	Register	structures
+ANSHELM_6	352	register	Register	structures
+ANSHELM_6	353	register	Register	structures
+ANSHELM_6	354	register	Register	structures
+ANSHELM_6	355	register	Register	structures
+ANSHELM_6	356	register	Register	structures
+ANSHELM_6	357	register	Register	structures
+ANSHELM_6	358	register	Register	structures
+ANSHELM_6	359	register	Register	structures
+ANSHELM_6	360	register	Register	structures
+ANSHELM_6	361	register	Register	structures
+ANSHELM_6	362	register	Register	structures
+ANSHELM_6	363	register	Register	structures
+ANSHELM_6	364	register	Register	structures
+ANSHELM_6	365	register	Register	structures
+ANSHELM_6	366	register	Register	structures
+ANSHELM_6	367	register	Register	structures
+ANSHELM_6	368	register	Register	structures
+ANSHELM_6	369	register	Register	structures
+ANSHELM_6	370	register	Register	structures
+ANSHELM_6	371	register	Register	structures
+ANSHELM_6	372	register	Register	structures
+ANSHELM_6	373	register	Register	structures
+ANSHELM_6	374	register	Register	structures
+ANSHELM_6	375	register	Register	structures
+ANSHELM_6	376	front	Corrigenda.	structures
+ANSHELM_6	377	front	Corrigenda.	structures
+ANSHELM_6	378	front	Corrigenda.	structures
+ANSHELM_6	379	front	Corrigenda.	structures
+ANSHELM_6	420	cover	Rückdeckel	structures
+ANSHELM_6	421	cover	Rückdeckel	structures
+ANSHELM_6	422	cover	Rückdeckel	structures
+ANSHELM_6	423	cover	Rückdeckel	structures
+ANSHELM_6	424	cover	Rückdeckel	structures
+ANSHELM_6	425	cover	Rückdeckel	structures
+BASCHRON_7	0	cover	Vorderdeckel	structures
+BASCHRON_7	1	cover	Vorderdeckel	structures
+BASCHRON_7	2	cover	Vorderdeckel	structures
+BASCHRON_7	3	cover	Vorderdeckel	structures
+BASCHRON_7	4	cover	Vorderdeckel	structures
+BASCHRON_7	5	cover	Vorderdeckel	structures
+BASCHRON_7	6	title	Titelblatt	structures
+BASCHRON_7	7	title	Titelblatt	structures
+BASCHRON_7	8	front	Vorrede	structures
+BASCHRON_7	9	front	Vorrede	structures
+BASCHRON_7	10	contents	Inhaltsverzeichnis	structures
+BASCHRON_7	11	contents	Inhaltsverzeichnis	structures
+BASCHRON_7	498	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	499	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	500	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	501	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	502	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	503	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	504	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	505	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	506	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	507	front	Berichtigungen und Nachträge	structures
+BASCHRON_7	508	register	Register	structures
+BASCHRON_7	509	register	Register	structures
+BASCHRON_7	510	register	Register	structures
+BASCHRON_7	511	register	Register	structures
+BASCHRON_7	512	register	Register	structures
+BASCHRON_7	513	register	Register	structures
+BASCHRON_7	514	register	Register	structures
+BASCHRON_7	515	register	Register	structures
+BASCHRON_7	516	register	Register	structures
+BASCHRON_7	517	register	Register	structures
+BASCHRON_7	518	register	Register	structures
+BASCHRON_7	519	register	Register	structures
+BASCHRON_7	520	register	Register	structures
+BASCHRON_7	521	register	Register	structures
+BASCHRON_7	522	register	Register	structures
+BASCHRON_7	523	register	Register	structures
+BASCHRON_7	524	register	Register	structures
+BASCHRON_7	525	register	Register	structures
+BASCHRON_7	526	register	Register	structures
+BASCHRON_7	527	register	Register	structures
+BASCHRON_7	528	register	Register	structures
+BASCHRON_7	529	register	Register	structures
+BASCHRON_7	530	register	Register	structures
+BASCHRON_7	531	register	Register	structures
+BASCHRON_7	532	register	Register	structures
+BASCHRON_7	533	register	Register	structures
+BASCHRON_7	534	register	Register	structures
+BASCHRON_7	535	register	Register	structures
+BASCHRON_7	536	register	Register	structures
+BASCHRON_7	537	register	Register	structures
+BASCHRON_7	538	register	Register	structures
+BASCHRON_7	539	front	Druckfehler	structures
+BASCHRON_7	540	front	Druckfehler	structures
+BASCHRON_7	541	front	Druckfehler	structures
+BASCHRON_7	542	cover	Rückdeckel	structures
+BASCHRON_7	543	cover	Rückdeckel	structures
+HIDBER_1	0	cover	Vorderdeckel	structures
+HIDBER_1	1	cover	Vorderdeckel	structures
+HIDBER_1	2	cover	Vorderdeckel	structures
+HIDBER_1	3	cover	Vorderdeckel	structures
+HIDBER_1	4	title	Titelblatt	structures
+HIDBER_1	5	title	Titelblatt	structures
+HIDBER_1	6	title	Titelblatt	structures
+HIDBER_1	7	title	Titelblatt	structures
+HIDBER_1	8	front	Vorwort.	structures
+HIDBER_1	9	front	Vorwort.	structures
+HIDBER_1	10	front	Vorwort.	structures
+HIDBER_1	11	front	Vorwort.	structures
+HIDBER_1	12	front	Vorwort.	structures
+HIDBER_1	13	front	Vorwort.	structures
+HIDBER_1	14	front	Vorwort.	structures
+HIDBER_1	15	front	Vorwort.	structures
+HIDBER_1	16	front	Vorwort.	structures
+HIDBER_1	17	front	Vorwort.	structures
+HIDBER_1	18	front	Vorwort.	structures
+HIDBER_1	19	front	Vorwort.	structures
+HIDBER_1	20	front	Vorwort.	structures
+HIDBER_1	21	front	Vorwort.	structures
+HIDBER_1	22	front	Vorwort.	structures
+HIDBER_1	23	front	Vorwort.	structures
+HIDBER_1	24	front	Vorwort.	structures
+HIDBER_1	25	front	Vorwort.	structures
+HIDBER_1	26	front	Vorwort.	structures
+HIDBER_1	27	front	Vorwort.	structures
+HIDBER_1	28	front	Vorwort.	structures
+HIDBER_1	29	front	Vorwort.	structures
+HIDBER_1	30	front	Vorwort.	structures
+HIDBER_1	31	front	Vorwort.	structures
+HIDBER_1	32	front	Vorwort.	structures
+HIDBER_1	33	front	Vorwort.	structures
+HIDBER_1	34	front	Vorwort.	structures
+HIDBER_1	35	front	Vorwort.	structures
+HIDBER_1	36	front	Vorwort.	structures
+HIDBER_1	37	front	Vorwort.	structures
+HIDBER_1	38	front	Vorwort.	structures
+HIDBER_1	39	front	Vorwort.	structures
+HIDBER_1	40	front	Vorwort.	structures
+HIDBER_1	41	front	Vorwort.	structures
+HIDBER_1	42	front	Vorwort.	structures
+HIDBER_1	43	front	Vorwort.	structures
+HIDBER_1	44	front	Vorwort.	structures
+HIDBER_1	45	front	Vorwort.	structures
+HIDBER_1	46	front	Vorwort.	structures
+HIDBER_1	47	front	Vorwort.	structures
+HIDBER_1	48	front	Vorwort.	structures
+HIDBER_1	49	front	Vorwort.	structures
+HIDBER_1	50	front	Vorwort.	structures
+HIDBER_1	51	front	Vorwort.	structures
+HIDBER_1	52	front	Vorwort.	structures
+HIDBER_1	53	front	Vorwort.	structures
+HIDBER_1	654	register	Register	structures
+HIDBER_1	655	register	Register	structures
+HIDBER_1	656	register	Register	structures
+HIDBER_1	657	register	Register	structures
+HIDBER_1	658	register	Register	structures
+HIDBER_1	659	register	Register	structures
+HIDBER_1	660	register	Register	structures
+HIDBER_1	661	register	Register	structures
+HIDBER_1	662	register	Register	structures
+HIDBER_1	663	register	Register	structures
+HIDBER_1	664	register	Register	structures
+HIDBER_1	665	register	Register	structures
+HIDBER_1	666	register	Register	structures
+HIDBER_1	667	register	Register	structures
+HIDBER_1	668	register	Register	structures
+HIDBER_1	669	register	Register	structures
+HIDBER_1	670	register	Register	structures
+HIDBER_1	671	register	Register	structures
+HIDBER_1	672	register	Register	structures
+HIDBER_1	673	register	Register	structures
+HIDBER_1	674	register	Register	structures
+HIDBER_1	675	register	Register	structures
+HIDBER_1	676	register	Register	structures
+HIDBER_1	677	register	Register	structures
+HIDBER_1	678	register	Register	structures
+HIDBER_1	679	register	Register	structures
+HIDBER_1	680	register	Register	structures
+HIDBER_1	681	register	Register	structures
+HIDBER_1	682	register	Register	structures
+HIDBER_1	683	register	Register	structures
+HIDBER_1	684	register	Register	structures
+HIDBER_1	685	register	Register	structures
+HIDBER_1	686	register	Register	structures
+HIDBER_1	687	register	Register	structures
+HIDBER_1	688	register	Register	structures
+HIDBER_1	689	register	Register	structures
+HIDBER_1	690	register	Register	structures
+HIDBER_1	691	register	Register	structures
+HIDBER_1	692	register	Register	structures
+HIDBER_1	693	register	Register	structures
+HIDBER_1	694	register	Register	structures
+HIDBER_1	695	register	Register	structures
+HIDBER_1	696	register	Register	structures
+HIDBER_1	697	register	Register	structures
+HIDBER_1	698	register	Register	structures
+HIDBER_1	699	register	Register	structures
+HIDBER_1	700	register	Register	structures
+HIDBER_1	701	register	Register	structures
+HIDBER_1	702	register	Register	structures
+HIDBER_1	703	register	Register	structures
+HIDBER_1	704	register	Register	structures
+HIDBER_1	705	register	Register	structures
+HIDBER_1	706	register	Register	structures
+HIDBER_1	707	register	Register	structures
+HIDBER_1	708	register	Register	structures
+HIDBER_1	709	register	Register	structures
+HIDBER_1	710	register	Register	structures
+HIDBER_1	711	register	Register	structures
+HIDBER_1	712	register	Register	structures
+HIDBER_1	713	register	Register	structures
+HIDBER_1	714	register	Register	structures
+HIDBER_1	715	register	Register	structures
+HIDBER_1	716	register	Register	structures
+HIDBER_1	717	register	Register	structures
+HIDBER_1	718	register	Register	structures
+HIDBER_1	719	register	Register	structures
+HIDBER_1	720	register	Register	structures
+HIDBER_1	721	register	Register	structures
+HIDBER_1	722	register	Register	structures
+HIDBER_1	723	register	Register	structures
+HIDBER_1	724	register	Register	structures
+HIDBER_1	725	register	Register	structures
+HIDBER_1	726	register	Register	structures
+HIDBER_1	727	register	Register	structures
+HIDBER_1	728	register	Register	structures
+HIDBER_1	729	register	Register	structures
+HIDBER_1	730	register	Register	structures
+HIDBER_1	731	register	Register	structures
+HIDBER_1	732	register	Register	structures
+HIDBER_1	733	register	Register	structures
+HIDBER_1	734	register	Register	structures
+HIDBER_1	735	register	Register	structures
+HIDBER_1	736	register	Register	structures
+HIDBER_1	737	register	Register	structures
+HIDBER_1	738	register	Register	structures
+HIDBER_1	739	register	Register	structures
+HIDBER_1	740	register	Register	structures
+HIDBER_1	741	register	Register	structures
+HIDBER_1	742	register	Register	structures
+HIDBER_1	743	register	Register	structures
+HIDBER_1	744	register	Register	structures
+HIDBER_1	745	register	Register	structures
+HIDBER_1	746	register	Register	structures
+HIDBER_1	747	register	Register	structures
+HIDBER_1	748	register	Register	structures
+HIDBER_1	749	register	Register	structures
+HIDBER_1	750	register	Register	structures
+HIDBER_1	751	register	Register	structures
+HIDBER_1	752	register	Register	structures
+HIDBER_1	753	register	Register	structures
+HIDBER_1	754	register	Register	structures
+HIDBER_1	755	register	Register	structures
+HIDBER_1	756	register	Register	structures
+HIDBER_1	757	register	Register	structures
+HIDBER_1	758	register	Register	structures
+HIDBER_1	759	register	Register	structures
+HIDBER_1	760	cover	Rückdeckel	structures
+HIDBER_1	761	cover	Rückdeckel	structures
+HIDBER_2	0	cover	Vorderdeckel	structures
+HIDBER_2	1	cover	Vorderdeckel	structures
+HIDBER_2	2	cover	Vorderdeckel	structures
+HIDBER_2	3	cover	Vorderdeckel	structures
+HIDBER_2	4	title	Titelblatt	structures
+HIDBER_2	5	title	Titelblatt	structures
+HIDBER_2	6	front	Einleitung.	structures
+HIDBER_2	7	front	Einleitung.	structures
+HIDBER_2	8	front	Einleitung.	structures
+HIDBER_2	9	front	Einleitung.	structures
+HIDBER_2	10	front	Einleitung.	structures
+HIDBER_2	11	front	Einleitung.	structures
+HIDBER_2	12	front	Einleitung.	structures
+HIDBER_2	13	front	Einleitung.	structures
+HIDBER_2	14	front	Einleitung.	structures
+HIDBER_2	15	front	Einleitung.	structures
+HIDBER_2	16	front	Einleitung.	structures
+HIDBER_2	17	front	Einleitung.	structures
+HIDBER_2	18	front	Einleitung.	structures
+HIDBER_2	19	front	Einleitung.	structures
+HIDBER_2	20	front	Einleitung.	structures
+HIDBER_2	21	front	Einleitung.	structures
+HIDBER_2	22	front	Einleitung.	structures
+HIDBER_2	23	front	Einleitung.	structures
+HIDBER_2	24	front	Einleitung.	structures
+HIDBER_2	25	front	Einleitung.	structures
+HIDBER_2	26	front	Einleitung.	structures
+HIDBER_2	27	front	Einleitung.	structures
+HIDBER_2	28	front	Einleitung.	structures
+HIDBER_2	29	front	Einleitung.	structures
+HIDBER_2	30	front	Einleitung.	structures
+HIDBER_2	31	front	Einleitung.	structures
+HIDBER_2	32	front	Einleitung.	structures
+HIDBER_2	33	front	Einleitung.	structures
+HIDBER_2	34	front	Einleitung.	structures
+HIDBER_2	35	front	Einleitung.	structures
+HIDBER_2	36	front	Einleitung.	structures
+HIDBER_2	37	front	Einleitung.	structures
+HIDBER_2	38	front	Einleitung.	structures
+HIDBER_2	39	front	Einleitung.	structures
+HIDBER_2	40	front	Einleitung.	structures
+HIDBER_2	41	front	Einleitung.	structures
+HIDBER_2	42	front	Einleitung.	structures
+HIDBER_2	43	front	Einleitung.	structures
+HIDBER_2	44	front	Einleitung.	structures
+HIDBER_2	45	front	Einleitung.	structures
+HIDBER_2	46	front	Einleitung.	structures
+HIDBER_2	47	front	Einleitung.	structures
+HIDBER_2	48	front	Einleitung.	structures
+HIDBER_2	49	front	Einleitung.	structures
+HIDBER_2	50	front	Einleitung.	structures
+HIDBER_2	51	front	Einleitung.	structures
+HIDBER_2	52	front	Einleitung.	structures
+HIDBER_2	53	front	Einleitung.	structures
+HIDBER_2	54	front	Einleitung.	structures
+HIDBER_2	55	front	Einleitung.	structures
+HIDBER_2	56	front	Einleitung.	structures
+HIDBER_2	57	front	Einleitung.	structures
+HIDBER_2	58	front	Einleitung.	structures
+HIDBER_2	59	front	Einleitung.	structures
+HIDBER_2	60	front	Einleitung.	structures
+HIDBER_2	61	front	Einleitung.	structures
+HIDBER_2	62	front	Einleitung.	structures
+HIDBER_2	63	front	Einleitung.	structures
+HIDBER_2	64	front	Einleitung.	structures
+HIDBER_2	65	front	Einleitung.	structures
+HIDBER_2	66	front	Einleitung.	structures
+HIDBER_2	67	front	Einleitung.	structures
+HIDBER_2	68	front	Einleitung.	structures
+HIDBER_2	69	front	Einleitung.	structures
+HIDBER_2	70	front	Einleitung.	structures
+HIDBER_2	71	front	Einleitung.	structures
+HIDBER_2	72	front	Einleitung.	structures
+HIDBER_2	73	front	Einleitung.	structures
+HIDBER_2	74	front	Einleitung.	structures
+HIDBER_2	75	front	Einleitung.	structures
+HIDBER_2	76	front	Einleitung.	structures
+HIDBER_2	77	front	Einleitung.	structures
+HIDBER_2	78	front	Einleitung.	structures
+HIDBER_2	79	front	Einleitung.	structures
+HIDBER_2	80	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	81	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	82	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	83	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	84	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	85	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	86	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	87	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	88	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	89	register	Vergleichende Uebersicht der Urkundennummern im schweizerischen Urkundenregister, Urkundenbuche der Abtei St. Gallen von Wartmann und Codex diplomaticus Alemanniae et Burgundiae Trans-Iuranae von Neugart.	structures
+HIDBER_2	90	title	Titelblatt	structures
+HIDBER_2	91	title	Titelblatt	structures
+HIDBER_2	92	front	Vorwort.	structures
+HIDBER_2	93	front	Vorwort.	structures
+HIDBER_2	222	register	Register	structures
+HIDBER_2	223	register	Register	structures
+HIDBER_2	224	register	Register	structures
+HIDBER_2	225	register	Register	structures
+HIDBER_2	226	register	Register	structures
+HIDBER_2	227	register	Register	structures
+HIDBER_2	228	register	Register	structures
+HIDBER_2	229	register	Register	structures
+HIDBER_2	230	register	Register	structures
+HIDBER_2	231	register	Register	structures
+HIDBER_2	232	register	Register	structures
+HIDBER_2	233	register	Register	structures
+HIDBER_2	234	register	Register	structures
+HIDBER_2	235	register	Register	structures
+HIDBER_2	236	register	Register	structures
+HIDBER_2	237	register	Register	structures
+HIDBER_2	238	register	Register	structures
+HIDBER_2	239	front	Druckfehler in der Urkundenbeilage.	structures
+HIDBER_2	722	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	723	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	724	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	725	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	726	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	727	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	728	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	729	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	730	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	731	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	732	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	733	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	734	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	735	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	736	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	737	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	738	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	739	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	740	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	741	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	742	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	743	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	744	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	745	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	746	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	747	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	748	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	749	register	Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.	structures
+HIDBER_2	750	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	751	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	752	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	753	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	754	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	755	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	756	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	757	register	Numerisches Inhaltsverzeichniss der im ersten und zweiten Bande des schweiz. Urkundenregisters enthaltenen Urkunden aus den Jahren 700 bis 1200, zusammengestellt von L. Bernold, eidg. Oberst und Nationalrath.	structures
+HIDBER_2	758	register	Register	structures
+HIDBER_2	759	register	Register	structures
+HIDBER_2	760	register	Register	structures
+HIDBER_2	761	register	Register	structures
+HIDBER_2	762	register	Register	structures
+HIDBER_2	763	register	Register	structures
+HIDBER_2	764	register	Register	structures
+HIDBER_2	765	register	Register	structures
+HIDBER_2	766	register	Register	structures
+HIDBER_2	767	register	Register	structures
+HIDBER_2	768	register	Register	structures
+HIDBER_2	769	register	Register	structures
+HIDBER_2	770	register	Register	structures
+HIDBER_2	771	register	Register	structures
+HIDBER_2	772	register	Register	structures
+HIDBER_2	773	register	Register	structures
+HIDBER_2	774	register	Register	structures
+HIDBER_2	775	register	Register	structures
+HIDBER_2	776	register	Register	structures
+HIDBER_2	777	register	Register	structures
+HIDBER_2	778	register	Register	structures
+HIDBER_2	779	register	Register	structures
+HIDBER_2	780	register	Register	structures
+HIDBER_2	781	register	Register	structures
+HIDBER_2	782	register	Register	structures
+HIDBER_2	783	register	Register	structures
+HIDBER_2	784	register	Register	structures
+HIDBER_2	785	register	Register	structures
+HIDBER_2	786	register	Register	structures
+HIDBER_2	787	register	Register	structures
+HIDBER_2	788	register	Register	structures
+HIDBER_2	789	register	Register	structures
+HIDBER_2	790	register	Register	structures
+HIDBER_2	791	register	Register	structures
+HIDBER_2	792	register	Register	structures
+HIDBER_2	793	register	Register	structures
+HIDBER_2	794	register	Register	structures
+HIDBER_2	795	register	Register	structures
+HIDBER_2	796	register	Register	structures
+HIDBER_2	797	register	Register	structures
+HIDBER_2	798	register	Register	structures
+HIDBER_2	799	register	Register	structures
+HIDBER_2	800	register	Register	structures
+HIDBER_2	801	register	Register	structures
+HIDBER_2	802	register	Register	structures
+HIDBER_2	803	register	Register	structures
+HIDBER_2	804	register	Register	structures
+HIDBER_2	805	register	Register	structures
+HIDBER_2	806	register	Register	structures
+HIDBER_2	807	register	Register	structures
+HIDBER_2	808	register	Register	structures
+HIDBER_2	809	register	Register	structures
+HIDBER_2	810	register	Register	structures
+HIDBER_2	811	register	Register	structures
+HIDBER_2	812	register	Register	structures
+HIDBER_2	813	register	Register	structures
+HIDBER_2	814	register	Register	structures
+HIDBER_2	815	register	Register	structures
+HIDBER_2	816	register	Register	structures
+HIDBER_2	817	register	Register	structures
+HIDBER_2	818	register	Register	structures
+HIDBER_2	819	register	Register	structures
+HIDBER_2	820	register	Register	structures
+HIDBER_2	821	register	Register	structures
+HIDBER_2	822	register	Register	structures
+HIDBER_2	823	register	Register	structures
+HIDBER_2	824	register	Register	structures
+HIDBER_2	825	register	Register	structures
+HIDBER_2	826	register	Register	structures
+HIDBER_2	827	register	Register	structures
+HIDBER_2	828	register	Register	structures
+HIDBER_2	829	register	Register	structures
+HIDBER_2	830	register	Register	structures
+HIDBER_2	831	register	Register	structures
+HIDBER_2	832	register	Register	structures
+HIDBER_2	833	register	Register	structures
+HIDBER_2	834	cover	Rückdeckel	structures
+HIDBER_2	835	cover	Rückdeckel	structures
+JUSTINGER	0	cover	Vorderdeckel	structures
+JUSTINGER	1	cover	Vorderdeckel	structures
+JUSTINGER	2	cover	Vorderdeckel	structures
+JUSTINGER	3	cover	Vorderdeckel	structures
+JUSTINGER	4	title	Titelblatt	structures
+JUSTINGER	5	title	Titelblatt	structures
+JUSTINGER	6	front	Vorwort.	structures
+JUSTINGER	7	front	Vorwort.	structures
+JUSTINGER	8	front	Vorwort.	structures
+JUSTINGER	9	front	Vorwort.	structures
+JUSTINGER	10	front	Vorwort.	structures
+JUSTINGER	11	front	Vorwort.	structures
+JUSTINGER	12	front	Einleitung.	structures
+JUSTINGER	13	front	Einleitung.	structures
+JUSTINGER	14	front	Einleitung.	structures
+JUSTINGER	15	front	Einleitung.	structures
+JUSTINGER	16	front	Einleitung.	structures
+JUSTINGER	17	front	Einleitung.	structures
+JUSTINGER	18	front	Einleitung.	structures
+JUSTINGER	19	front	Einleitung.	structures
+JUSTINGER	20	front	Einleitung.	structures
+JUSTINGER	21	front	Einleitung.	structures
+JUSTINGER	22	front	Einleitung.	structures
+JUSTINGER	23	front	Einleitung.	structures
+JUSTINGER	24	front	Einleitung.	structures
+JUSTINGER	25	front	Einleitung.	structures
+JUSTINGER	26	front	Einleitung.	structures
+JUSTINGER	27	front	Einleitung.	structures
+JUSTINGER	28	front	Einleitung.	structures
+JUSTINGER	29	front	Einleitung.	structures
+JUSTINGER	30	front	Einleitung.	structures
+JUSTINGER	31	front	Einleitung.	structures
+JUSTINGER	32	front	Einleitung.	structures
+JUSTINGER	33	front	Einleitung.	structures
+JUSTINGER	34	front	Einleitung.	structures
+JUSTINGER	35	front	Einleitung.	structures
+JUSTINGER	36	front	Einleitung.	structures
+JUSTINGER	37	front	Einleitung.	structures
+JUSTINGER	38	front	Einleitung.	structures
+JUSTINGER	39	front	Einleitung.	structures
+JUSTINGER	40	front	Einleitung.	structures
+JUSTINGER	41	front	Einleitung.	structures
+JUSTINGER	42	front	Einleitung.	structures
+JUSTINGER	43	front	Einleitung.	structures
+JUSTINGER	44	front	Einleitung.	structures
+JUSTINGER	45	front	Einleitung.	structures
+JUSTINGER	46	front	Einleitung.	structures
+JUSTINGER	47	front	Einleitung.	structures
+JUSTINGER	48	front	Einleitung.	structures
+JUSTINGER	49	front	Berichtigungen [vergl. S. 291].	structures
+JUSTINGER	50	front	Berichtigungen [vergl. S. 291].	structures
+JUSTINGER	343	front	Berichtigungen und Zusätze.	structures
+JUSTINGER	529	register	Personen-Register.	structures
+JUSTINGER	530	register	Personen-Register.	structures
+JUSTINGER	531	register	Personen-Register.	structures
+JUSTINGER	532	register	Personen-Register.	structures
+JUSTINGER	533	register	Personen-Register.	structures
+JUSTINGER	534	register	Orts-Register.	structures
+JUSTINGER	535	register	Orts-Register.	structures
+JUSTINGER	536	register	Orts-Register.	structures
+JUSTINGER	537	register	Orts-Register.	structures
+JUSTINGER	538	register	Orts-Register.	structures
+JUSTINGER	539	register	Orts-Register.	structures
+JUSTINGER	540	register	Glossar.	structures
+JUSTINGER	541	register	Glossar.	structures
+JUSTINGER	542	register	Glossar.	structures
+JUSTINGER	543	register	Glossar.	structures
+JUSTINGER	544	register	Glossar.	structures
+JUSTINGER	545	register	Glossar.	structures
+JUSTINGER	546	register	Glossar.	structures
+JUSTINGER	547	register	Glossar.	structures
+JUSTINGER	548	register	Glossar.	structures
+JUSTINGER	549	register	Glossar.	structures
+JUSTINGER	550	register	Glossar.	structures
+JUSTINGER	551	register	Glossar.	structures
+JUSTINGER	552	register	Glossar.	structures
+JUSTINGER	553	register	Glossar.	structures
+JUSTINGER	554	register	Glossar.	structures
+JUSTINGER	555	register	Glossar.	structures
+JUSTINGER	556	cover	Rückdeckel	structures
+JUSTINGER	557	cover	Rückdeckel	structures
+MOHRREG_1	0	cover	Vorderdeckel	structures
+MOHRREG_1	1	cover	Vorderdeckel	structures
+MOHRREG_1	2	cover	Vorderdeckel	structures
+MOHRREG_1	3	cover	Vorderdeckel	structures
+MOHRREG_1	4	title	Titelblatt	structures
+MOHRREG_1	5	title	Titelblatt	structures
+MOHRREG_1	6	title	Titelblatt	structures
+MOHRREG_1	7	title	Titelblatt	structures
+MOHRREG_1	8	front	Vorwort des Herausgebers.	structures
+MOHRREG_1	9	front	Vorwort des Herausgebers.	structures
+MOHRREG_1	10	title	Titelblatt	structures
+MOHRREG_1	11	title	Titelblatt	structures
+MOHRREG_1	12	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	13	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	14	title	Titelblatt	structures
+MOHRREG_1	15	title	Titelblatt	structures
+MOHRREG_1	109	front	Nachträge zu den Einsiedler Regesten.	structures
+MOHRREG_1	110	front	Nachträge zu den Einsiedler Regesten.	structures
+MOHRREG_1	111	front	Nachträge zu den Einsiedler Regesten.	structures
+MOHRREG_1	116	front	Nachträge [...].	structures
+MOHRREG_1	117	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	118	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	119	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	120	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	121	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	122	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	123	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	124	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	125	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	126	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	127	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	128	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	129	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	130	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	131	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	132	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	133	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	134	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	135	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	136	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	137	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	138	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	139	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	140	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	141	register	Register [...] der Benedictiner Abtei Einsiedeln.	structures
+MOHRREG_1	142	title	Titelblatt	structures
+MOHRREG_1	143	title	Titelblatt	structures
+MOHRREG_1	144	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	145	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	278	title	Titelblatt	structures
+MOHRREG_1	279	title	Titelblatt	structures
+MOHRREG_1	280	front	Vorwort.	structures
+MOHRREG_1	281	front	Vorwort.	structures
+MOHRREG_1	314	front	Berichtigungen.	structures
+MOHRREG_1	315	front	Berichtigungen.	structures
+MOHRREG_1	316	title	Titelblatt	structures
+MOHRREG_1	317	title	Titelblatt	structures
+MOHRREG_1	326	title	Titelblatt	structures
+MOHRREG_1	327	title	Titelblatt	structures
+MOHRREG_1	328	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	329	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	342	title	Titelblatt	structures
+MOHRREG_1	343	title	Titelblatt	structures
+MOHRREG_1	344	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	345	front	Vorwort des Bearbeiters.	structures
+MOHRREG_1	458	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	459	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	460	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	461	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	462	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	463	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	464	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	465	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	466	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	467	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	468	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	469	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	470	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	471	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	472	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	473	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	474	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	475	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	476	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	477	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	478	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	479	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	480	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	481	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	482	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	483	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	484	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	485	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	486	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	487	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	488	register	Register [...] der Klöster und krichlichen Stifte des Cantons Bern.	structures
+MOHRREG_1	495	register	Register [...] des Archivs der Stadt Raperrswil.	structures
+MOHRREG_1	496	register	Register [...] des Archivs der Stadt Raperrswil.	structures
+MOHRREG_1	497	register	Register [...] des Archivs der Stadt Raperrswil.	structures
+MOHRREG_1	498	register	Register [...] der Landschaft Schanfigg.	structures
+MOHRREG_1	499	register	Register [...] der Landschaft Schanfigg.	structures
+MOHRREG_1	500	register	Register [...] der Landschaft Schanfigg.	structures
+MOHRREG_1	501	register	Register [...] der Landschaft Schanfigg.	structures
+MOHRREG_1	502	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	503	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	504	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	505	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	506	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	507	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	508	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	509	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	510	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	511	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	512	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	513	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	514	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	515	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	516	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	517	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	518	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	519	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	520	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	521	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	522	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	523	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	524	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	525	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	526	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	527	register	Register [...] Abtei Pfävers und der Landsch. Sargans.	structures
+MOHRREG_1	528	cover	Rückdeckel	structures
+MOHRREG_1	529	cover	Rückdeckel	structures
+MOHRREG_2	0	cover	Vorderdeckel	structures
+MOHRREG_2	1	cover	Vorderdeckel	structures
+MOHRREG_2	2	cover	Vorderdeckel	structures
+MOHRREG_2	3	cover	Vorderdeckel	structures
+MOHRREG_2	4	title	Titelblatt	structures
+MOHRREG_2	5	title	Titelblatt	structures
+MOHRREG_2	192	title	Titelblatt	structures
+MOHRREG_2	193	title	Titelblatt	structures
+MOHRREG_2	194	front	Vorwort.	structures
+MOHRREG_2	195	front	Vorwort.	structures
+MOHRREG_2	238	front	Errata [...].	structures
+MOHRREG_2	239	front	Errata [...].	structures
+MOHRREG_2	240	title	Titelblatt	structures
+MOHRREG_2	241	title	Titelblatt	structures
+MOHRREG_2	242	front	Vorwort.	structures
+MOHRREG_2	243	front	Vorwort.	structures
+MOHRREG_2	279	front	Errata.	structures
+MOHRREG_2	280	title	Titelblatt	structures
+MOHRREG_2	281	title	Titelblatt	structures
+MOHRREG_2	282	front	Vorwort.	structures
+MOHRREG_2	283	front	Vorwort.	structures
+MOHRREG_2	327	front	Errata.	structures
+MOHRREG_2	328	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	329	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	330	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	331	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	332	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	333	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	334	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	335	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	336	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	337	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	338	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	339	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	340	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	341	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	342	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	343	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	344	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	345	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	346	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	347	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	348	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	349	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	350	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	351	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	352	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	353	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	354	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	355	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	356	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	357	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	358	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	359	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	360	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	361	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	362	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	363	register	Orts und Namen-Register [...] des Klosters Fraubrunnen, Cantons Bern.	structures
+MOHRREG_2	364	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	365	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	366	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	367	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	368	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	369	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	370	register	Register [...] des Cystertienser Frauenklosters Feldbach.	structures
+MOHRREG_2	371	register	Register [...] des Cystertienser Frauenklosters Tänicon.	structures
+MOHRREG_2	372	register	Register [...] des Cystertienser Frauenklosters Tänicon.	structures
+MOHRREG_2	373	register	Register [...] des Cystertienser Frauenklosters Tänicon.	structures
+MOHRREG_2	374	register	Register [...] des Cystertienser Frauenklosters Tänicon.	structures
+MOHRREG_2	375	register	Register [...] des Cystertienser Frauenklosters Tänicon.	structures
+MOHRREG_2	376	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	377	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	378	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	379	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	380	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	381	register	Register [...] der Johanniter Comthurei Tobel, [...].	structures
+MOHRREG_2	382	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	383	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	384	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	385	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	386	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	387	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	388	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	389	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	390	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	391	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	392	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	393	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	394	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	395	register	Register [...] des Stiftes Kreuzlingen, Kantons Thurgau.	structures
+MOHRREG_2	396	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	397	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	398	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	399	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	400	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	401	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	402	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	403	register	Orts- und Namens-Register [...] des Stifts Disentis, [...].	structures
+MOHRREG_2	408	cover	Rückdeckel	structures
+MOHRREG_2	409	cover	Rückdeckel	structures
+STECKTOB	0	cover	Vorderdeckel	structures
+STECKTOB	1	cover	Vorderdeckel	structures
+STECKTOB	2	cover	Vorderdeckel	structures
+STECKTOB	3	cover	Vorderdeckel	structures
+STECKTOB	4	cover	Vorderdeckel	structures
+STECKTOB	5	cover	Vorderdeckel	structures
+STECKTOB	6	title	Titelblatt	structures
+STECKTOB	10	front	Vorwort.	structures
+STECKTOB	11	front	Vorwort.	structures
+STECKTOB	12	front	Vorwort.	structures
+STECKTOB	13	front	Vorwort.	structures
+STECKTOB	1509	register	Ortsregister.	structures
+STECKTOB	1510	register	Ortsregister.	structures
+STECKTOB	1511	register	Ortsregister.	structures
+STECKTOB	1512	register	Ortsregister.	structures
+STECKTOB	1513	register	Ortsregister.	structures
+STECKTOB	1514	register	Ortsregister.	structures
+STECKTOB	1515	register	Ortsregister.	structures
+STECKTOB	1516	register	Ortsregister.	structures
+STECKTOB	1517	register	Ortsregister.	structures
+STECKTOB	1518	register	Ortsregister.	structures
+STECKTOB	1519	register	Ortsregister.	structures
+STECKTOB	1520	register	Ortsregister.	structures
+STECKTOB	1521	register	Ortsregister.	structures
+STECKTOB	1522	register	Ortsregister.	structures
+STECKTOB	1523	register	Ortsregister.	structures
+STECKTOB	1524	register	Ortsregister.	structures
+STECKTOB	1525	register	Ortsregister.	structures
+STECKTOB	1526	register	Personenregister.	structures
+STECKTOB	1527	register	Personenregister.	structures
+STECKTOB	1528	register	Personenregister.	structures
+STECKTOB	1529	register	Personenregister.	structures
+STECKTOB	1530	register	Personenregister.	structures
+STECKTOB	1531	register	Personenregister.	structures
+STECKTOB	1532	register	Personenregister.	structures
+STECKTOB	1533	register	Personenregister.	structures
+STECKTOB	1534	register	Personenregister.	structures
+STECKTOB	1535	register	Personenregister.	structures
+STECKTOB	1536	register	Personenregister.	structures
+STECKTOB	1537	register	Personenregister.	structures
+STECKTOB	1538	register	Personenregister.	structures
+STECKTOB	1539	register	Personenregister.	structures
+STECKTOB	1540	register	Personenregister.	structures
+STECKTOB	1541	register	Personenregister.	structures
+STECKTOB	1542	register	Personenregister.	structures
+STECKTOB	1543	register	Personenregister.	structures
+STECKTOB	1544	register	Personenregister.	structures
+STECKTOB	1545	register	Personenregister.	structures
+STECKTOB	1546	register	Personenregister.	structures
+STECKTOB	1547	register	Personenregister.	structures
+STECKTOB	1548	register	Personenregister.	structures
+STECKTOB	1549	register	Personenregister.	structures
+STECKTOB	1550	register	Personenregister.	structures
+STECKTOB	1551	register	Personenregister.	structures
+STECKTOB	1552	register	Personenregister.	structures
+STECKTOB	1553	register	Personenregister.	structures
+STECKTOB	1554	register	Personenregister.	structures
+STECKTOB	1555	register	Personenregister.	structures
+STECKTOB	1556	register	Personenregister.	structures
+STECKTOB	1557	register	Personenregister.	structures
+STECKTOB	1558	register	Personenregister.	structures
+STECKTOB	1559	register	Personenregister.	structures
+STECKTOB	1560	register	Sachregister.	structures
+STECKTOB	1561	register	Sachregister.	structures
+STECKTOB	1562	front	Berichtigungen und Nachträge.	structures
+STECKTOB	1563	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1564	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1565	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1566	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1567	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1568	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1569	front	Druckfehlerverzeichnis.	structures
+STECKTOB	1570	cover	Rückdeckel	structures
+STECKTOB	1571	cover	Rückdeckel	structures
+TROUILLAT	0	cover	Vorderdeckel	structures
+TROUILLAT	1	cover	Vorderdeckel	structures
+TROUILLAT	2	cover	Vorderdeckel	structures
+TROUILLAT	3	cover	Vorderdeckel	structures
+TROUILLAT	4	title	Titelblatt	structures
+TROUILLAT	5	title	Titelblatt	structures
+TROUILLAT	6	title	Titelblatt	structures
+TROUILLAT	7	title	Titelblatt	structures
+TROUILLAT	8	front	[Avant-propos]	structures
+TROUILLAT	9	front	[Avant-propos]	structures
+TROUILLAT	10	front	[Avant-propos]	structures
+TROUILLAT	11	front	[Avant-propos]	structures
+TROUILLAT	12	front	[Avant-propos]	structures
+TROUILLAT	13	front	[Avant-propos]	structures
+TROUILLAT	808	contents	Inhaltsverzeichnis	structures
+TROUILLAT	809	contents	Inhaltsverzeichnis	structures
+TROUILLAT	810	contents	Inhaltsverzeichnis	structures
+TROUILLAT	811	contents	Inhaltsverzeichnis	structures
+TROUILLAT	812	contents	Inhaltsverzeichnis	structures
+TROUILLAT	813	contents	Inhaltsverzeichnis	structures
+TROUILLAT	814	contents	Inhaltsverzeichnis	structures
+TROUILLAT	815	contents	Inhaltsverzeichnis	structures
+TROUILLAT	816	contents	Inhaltsverzeichnis	structures
+TROUILLAT	817	contents	Inhaltsverzeichnis	structures
+TROUILLAT	818	contents	Inhaltsverzeichnis	structures
+TROUILLAT	819	contents	Inhaltsverzeichnis	structures
+TROUILLAT	820	contents	Inhaltsverzeichnis	structures
+TROUILLAT	821	contents	Inhaltsverzeichnis	structures
+TROUILLAT	822	contents	Inhaltsverzeichnis	structures
+TROUILLAT	823	contents	Inhaltsverzeichnis	structures
+TROUILLAT	824	contents	Inhaltsverzeichnis	structures
+TROUILLAT	825	contents	Inhaltsverzeichnis	structures
+TROUILLAT	826	contents	Inhaltsverzeichnis	structures
+TROUILLAT	827	contents	Inhaltsverzeichnis	structures
+TROUILLAT	828	contents	Inhaltsverzeichnis	structures
+TROUILLAT	829	contents	Inhaltsverzeichnis	structures
+TROUILLAT	830	contents	Inhaltsverzeichnis	structures
+TROUILLAT	831	contents	Inhaltsverzeichnis	structures
+TROUILLAT	832	contents	Inhaltsverzeichnis	structures
+TROUILLAT	833	contents	Inhaltsverzeichnis	structures
+TROUILLAT	834	contents	Inhaltsverzeichnis	structures
+TROUILLAT	835	contents	Inhaltsverzeichnis	structures
+TROUILLAT	836	register	Register	structures
+TROUILLAT	837	register	Register	structures
+TROUILLAT	838	register	Register	structures
+TROUILLAT	839	register	Register	structures
+TROUILLAT	840	register	Register	structures
+TROUILLAT	841	register	Register	structures
+TROUILLAT	842	register	Register	structures
+TROUILLAT	843	register	Register	structures
+TROUILLAT	844	register	Register	structures
+TROUILLAT	845	register	Register	structures
+TROUILLAT	846	register	Register	structures
+TROUILLAT	847	register	Register	structures
+TROUILLAT	848	register	Register	structures
+TROUILLAT	849	register	Register	structures
+TROUILLAT	850	register	Register	structures
+TROUILLAT	851	register	Register	structures
+TROUILLAT	852	register	Register	structures
+TROUILLAT	853	register	Register	structures
+TROUILLAT	854	register	Register	structures
+TROUILLAT	855	register	Register	structures
+TROUILLAT	856	register	Register	structures
+TROUILLAT	857	register	Register	structures
+TROUILLAT	858	register	Register	structures
+TROUILLAT	859	register	Register	structures
+TROUILLAT	860	register	Register	structures
+TROUILLAT	866	cover	Rückdeckel	structures
+TROUILLAT	867	cover	Rückdeckel	structures
+TROUILLAT	868	cover	Vorderdeckel	structures
+TROUILLAT	869	cover	Vorderdeckel	structures
+TROUILLAT	870	cover	Vorderdeckel	structures
+TROUILLAT	871	cover	Vorderdeckel	structures
+TROUILLAT	872	title	Titelblatt	structures
+TROUILLAT	873	title	Titelblatt	structures
+TROUILLAT	874	title	Titelblatt	structures
+TROUILLAT	875	title	Titelblatt	structures
+TROUILLAT	876	front	[Avant-propos]	structures
+TROUILLAT	877	front	[Avant-propos]	structures
+TROUILLAT	878	front	[Avant-propos]	structures
+TROUILLAT	879	front	[Avant-propos]	structures
+TROUILLAT	1748	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1749	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1750	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1751	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1752	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1753	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1754	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1755	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1756	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1757	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1758	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1759	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1760	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1761	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1762	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1763	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1764	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1765	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1766	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1767	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1768	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1769	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1770	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1771	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1772	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1773	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1774	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1775	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1776	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1777	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1778	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1779	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1780	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1781	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1782	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1783	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1784	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1785	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1786	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1787	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1788	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1789	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1790	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1791	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1792	register	Register	structures
+TROUILLAT	1793	register	Register	structures
+TROUILLAT	1794	register	Register	structures
+TROUILLAT	1795	register	Register	structures
+TROUILLAT	1796	register	Register	structures
+TROUILLAT	1797	register	Register	structures
+TROUILLAT	1798	register	Register	structures
+TROUILLAT	1799	register	Register	structures
+TROUILLAT	1800	register	Register	structures
+TROUILLAT	1801	register	Register	structures
+TROUILLAT	1802	register	Register	structures
+TROUILLAT	1803	register	Register	structures
+TROUILLAT	1804	register	Register	structures
+TROUILLAT	1805	register	Register	structures
+TROUILLAT	1806	register	Register	structures
+TROUILLAT	1807	register	Register	structures
+TROUILLAT	1808	register	Register	structures
+TROUILLAT	1809	register	Register	structures
+TROUILLAT	1810	register	Register	structures
+TROUILLAT	1811	register	Register	structures
+TROUILLAT	1812	register	Register	structures
+TROUILLAT	1813	register	Register	structures
+TROUILLAT	1814	register	Register	structures
+TROUILLAT	1815	register	Register	structures
+TROUILLAT	1816	register	Register	structures
+TROUILLAT	1817	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1818	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1819	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1820	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1821	contents	Inhaltsverzeichnis	structures
+TROUILLAT	1822	cover	Rückdeckel	structures
+TROUILLAT	1823	cover	Rückdeckel	structures
+TROUILLAT	1824	cover	Vorderdeckel	structures
+TROUILLAT	1825	cover	Vorderdeckel	structures
+TROUILLAT	1826	cover	Vorderdeckel	structures
+TROUILLAT	1827	cover	Vorderdeckel	structures
+TROUILLAT	1828	title	Titelblatt	structures
+TROUILLAT	1829	title	Titelblatt	structures
+TROUILLAT	1830	title	Titelblatt	structures
+TROUILLAT	1831	title	Titelblatt	structures
+TROUILLAT	1832	front	[Avant-propos]	structures
+TROUILLAT	1833	front	[Avant-propos]	structures
+TROUILLAT	1834	front	[Avant-propos]	structures
+TROUILLAT	1835	front	[Avant-propos]	structures
+TROUILLAT	2711	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2712	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2713	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2714	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2715	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2716	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2717	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2718	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2719	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2720	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2721	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2722	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2723	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2724	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2725	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2726	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2727	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2728	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2729	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2730	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2731	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2732	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2733	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2734	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2735	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2736	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2737	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2738	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2739	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2740	contents	Inhaltsverzeichnis	structures
+TROUILLAT	2741	register	Register	structures
+TROUILLAT	2742	register	Register	structures
+TROUILLAT	2743	register	Register	structures
+TROUILLAT	2744	register	Register	structures
+TROUILLAT	2745	register	Register	structures
+TROUILLAT	2746	register	Register	structures
+TROUILLAT	2747	register	Register	structures
+TROUILLAT	2748	register	Register	structures
+TROUILLAT	2749	register	Register	structures
+TROUILLAT	2750	register	Register	structures
+TROUILLAT	2751	register	Register	structures
+TROUILLAT	2752	register	Register	structures
+TROUILLAT	2753	register	Register	structures
+TROUILLAT	2754	register	Register	structures
+TROUILLAT	2755	register	Register	structures
+TROUILLAT	2756	register	Register	structures
+TROUILLAT	2757	register	Register	structures
+TROUILLAT	2758	register	Register	structures
+TROUILLAT	2759	register	Register	structures
+TROUILLAT	2760	register	Register	structures
+TROUILLAT	2761	register	Register	structures
+TROUILLAT	2762	register	Register	structures
+TROUILLAT	2763	register	Register	structures
+TROUILLAT	2764	register	Register	structures
+TROUILLAT	2765	register	Register	structures
+TROUILLAT	2766	register	Register	structures
+TROUILLAT	2767	register	Register	structures
+TROUILLAT	2768	register	Register	structures
+TROUILLAT	2769	register	Register	structures
+TROUILLAT	2770	register	Register	structures
+TROUILLAT	2771	register	Register	structures
+TROUILLAT	2772	register	Register	structures
+TROUILLAT	2773	register	Register	structures
+TROUILLAT	2774	register	Register	structures
+TROUILLAT	2775	register	Register	structures
+TROUILLAT	2776	cover	Rückdeckel	structures
+TROUILLAT	2777	cover	Rückdeckel	structures
+TROUILLAT	2778	cover	Vorderdeckel	structures
+TROUILLAT	2779	cover	Vorderdeckel	structures
+TROUILLAT	2780	cover	Vorderdeckel	structures
+TROUILLAT	2781	cover	Vorderdeckel	structures
+TROUILLAT	2782	title	Titelblatt	structures
+TROUILLAT	2783	title	Titelblatt	structures
+TROUILLAT	2784	title	Titelblatt	structures
+TROUILLAT	2785	title	Titelblatt	structures
+TROUILLAT	2786	front	[Avant-propos]	structures
+TROUILLAT	2787	front	[Avant-propos]	structures
+TROUILLAT	3658	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3659	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3660	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3661	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3662	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3663	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3664	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3665	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3666	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3667	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3668	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3669	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3670	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3671	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3672	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3673	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3674	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3675	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3676	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3677	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3678	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3679	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3680	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3681	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3682	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3683	contents	Inhaltsverzeichnis	structures
+TROUILLAT	3686	register	Register	structures
+TROUILLAT	3687	register	Register	structures
+TROUILLAT	3688	register	Register	structures
+TROUILLAT	3689	register	Register	structures
+TROUILLAT	3690	register	Register	structures
+TROUILLAT	3691	register	Register	structures
+TROUILLAT	3692	register	Register	structures
+TROUILLAT	3693	register	Register	structures
+TROUILLAT	3696	register	Register	structures
+TROUILLAT	3697	register	Register	structures
+TROUILLAT	3698	register	Register	structures
+TROUILLAT	3699	register	Register	structures
+TROUILLAT	3700	register	Register	structures
+TROUILLAT	3701	register	Register	structures
+TROUILLAT	3702	register	Register	structures
+TROUILLAT	3703	register	Register	structures
+TROUILLAT	3704	register	Register	structures
+TROUILLAT	3705	register	Register	structures
+TROUILLAT	3706	register	Register	structures
+TROUILLAT	3707	register	Register	structures
+TROUILLAT	3708	register	Register	structures
+TROUILLAT	3709	register	Register	structures
+TROUILLAT	3710	register	Register	structures
+TROUILLAT	3711	register	Register	structures
+TROUILLAT	3712	register	Register	structures
+TROUILLAT	3713	register	Register	structures
+TROUILLAT	3714	register	Register	structures
+TROUILLAT	3715	register	Register	structures
+TROUILLAT	3716	register	Register	structures
+TROUILLAT	3717	register	Register	structures
+TROUILLAT	3718	register	Register	structures
+TROUILLAT	3719	register	Register	structures
+TROUILLAT	3720	register	Register	structures
+TROUILLAT	3721	register	Register	structures
+TROUILLAT	3722	register	Register	structures
+TROUILLAT	3723	register	Register	structures
+TROUILLAT	3724	register	Register	structures
+TROUILLAT	3725	register	Register	structures
+TROUILLAT	3730	cover	Rückdeckel	structures
+TROUILLAT	3731	cover	Rückdeckel	structures
+TROUILLAT	3732	cover	Vorderdeckel	structures
+TROUILLAT	3733	cover	Vorderdeckel	structures
+TROUILLAT	3734	cover	Vorderdeckel	structures
+TROUILLAT	3735	cover	Vorderdeckel	structures
+TROUILLAT	3736	title	Titelblatt	structures
+TROUILLAT	3737	title	Titelblatt	structures
+TROUILLAT	3738	title	Titelblatt	structures
+TROUILLAT	3739	title	Titelblatt	structures
+TROUILLAT	3740	front	[Avant-propos]	structures
+TROUILLAT	3741	front	[Avant-propos]	structures
+TROUILLAT	3742	front	[Avant-propos]	structures
+TROUILLAT	3743	front	[Avant-propos]	structures
+TROUILLAT	3744	front	[Avant-propos]	structures
+TROUILLAT	4662	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4663	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4664	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4665	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4666	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4667	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4668	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4669	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4670	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4671	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4672	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4673	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4674	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4675	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4676	contents	Inhaltsverzeichnis	structures
+TROUILLAT	4677	register	Register	structures
+TROUILLAT	4678	register	Register	structures
+TROUILLAT	4679	register	Register	structures
+TROUILLAT	4680	register	Register	structures
+TROUILLAT	4681	register	Register	structures
+TROUILLAT	4682	register	Register	structures
+TROUILLAT	4683	register	Register	structures
+TROUILLAT	4684	register	Register	structures
+TROUILLAT	4685	register	Register	structures
+TROUILLAT	4686	register	Register	structures
+TROUILLAT	4687	register	Register	structures
+TROUILLAT	4688	register	Register	structures
+TROUILLAT	4689	register	Register	structures
+TROUILLAT	4690	register	Register	structures
+TROUILLAT	4691	register	Register	structures
+TROUILLAT	4698	cover	Rückdeckel	structures
+TROUILLAT	4699	cover	Rückdeckel	structures
+TSCHUDI	0	cover	Vorderdeckel	structures
+TSCHUDI	1	cover	Vorderdeckel	structures
+TSCHUDI	2	cover	Vorderdeckel	structures
+TSCHUDI	3	cover	Vorderdeckel	structures
+TSCHUDI	4	cover	Vorderdeckel	structures
+TSCHUDI	5	cover	Vorderdeckel	structures
+TSCHUDI	6	title	Titelblatt	structures
+TSCHUDI	7	title	Titelblatt	structures
+TSCHUDI	8	title	Titelblatt	structures
+TSCHUDI	9	front	Geneigter Leser.	structures
+TSCHUDI	10	front	Geneigter Leser.	structures
+TSCHUDI	11	front	Geneigter Leser.	structures
+TSCHUDI	12	front	Geneigter Leser.	structures
+TSCHUDI	13	front	Geneigter Leser.	structures
+TSCHUDI	14	front	Geneigter Leser.	structures
+TSCHUDI	697	register	Register über den ersten Theil.	structures
+TSCHUDI	698	register	Register über den ersten Theil.	structures
+TSCHUDI	699	register	Register über den ersten Theil.	structures
+TSCHUDI	700	register	Register über den ersten Theil.	structures
+TSCHUDI	701	register	Register über den ersten Theil.	structures
+TSCHUDI	702	register	Register über den ersten Theil.	structures
+TSCHUDI	703	register	Register über den ersten Theil.	structures
+TSCHUDI	704	register	Register über den ersten Theil.	structures
+TSCHUDI	705	register	Register über den ersten Theil.	structures
+TSCHUDI	706	register	Register über den ersten Theil.	structures
+TSCHUDI	707	register	Register über den ersten Theil.	structures
+TSCHUDI	708	register	Register über den ersten Theil.	structures
+TSCHUDI	709	register	Register über den ersten Theil.	structures
+TSCHUDI	710	register	Register über den ersten Theil.	structures
+TSCHUDI	711	register	Register über den ersten Theil.	structures
+TSCHUDI	712	register	Register über den ersten Theil.	structures
+TSCHUDI	713	register	Register über den ersten Theil.	structures
+TSCHUDI	714	register	Register über den ersten Theil.	structures
+TSCHUDI	715	cover	Rückdeckel	structures
+TSCHUDI	716	cover	Rückdeckel	structures
+TSCHUDI	717	cover	Vorderdeckel	structures
+TSCHUDI	718	cover	Vorderdeckel	structures
+TSCHUDI	719	cover	Vorderdeckel	structures
+TSCHUDI	720	cover	Vorderdeckel	structures
+TSCHUDI	721	cover	Vorderdeckel	structures
+TSCHUDI	722	cover	Vorderdeckel	structures
+TSCHUDI	723	title	Titelblatt	structures
+TSCHUDI	724	title	Titelblatt	structures
+TSCHUDI	725	front	Geneigter Leser.	structures
+TSCHUDI	726	front	Geneigter Leser.	structures
+TSCHUDI	1439	register	Register über den zweyten Theil.	structures
+TSCHUDI	1440	register	Register über den zweyten Theil.	structures
+TSCHUDI	1441	register	Register über den zweyten Theil.	structures
+TSCHUDI	1442	register	Register über den zweyten Theil.	structures
+TSCHUDI	1443	register	Register über den zweyten Theil.	structures
+TSCHUDI	1444	register	Register über den zweyten Theil.	structures
+TSCHUDI	1445	register	Register über den zweyten Theil.	structures
+TSCHUDI	1446	register	Register über den zweyten Theil.	structures
+TSCHUDI	1447	register	Register über den zweyten Theil.	structures
+TSCHUDI	1448	register	Register über den zweyten Theil.	structures
+TSCHUDI	1449	register	Register über den zweyten Theil.	structures
+TSCHUDI	1450	register	Register über den zweyten Theil.	structures
+TSCHUDI	1451	cover	Rückdeckel	structures
+TSCHUDI	1452	cover	Rückdeckel	structures

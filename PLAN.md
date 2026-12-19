@@ -115,7 +115,7 @@ Daraus folgt:
 |---|---|---|
 | **P0** Einrichten | Repo, Auswahl, Inventar, OCR-Gerüst | **erledigt 18.12.2026** (6 Tests) |
 | **P1** Probe | 72 Seiten (`config/p1_sample.tsv`, je Werk 3 Seiten aus dem Rumpf des ersten Bandes) in `w1600` und nativ; Fraktur (Tschudi, Kopp) und Französisch (Trouillat) gezielt ansehen | Bildbreite, Fehlerbild je Profil, Prompt `smr-v2` |
-| **P2** Gliederung | Deckel und Leerseiten aus den Manifest-`structures` (e-rara) bzw. per Bildanteil (MDZ/archive) überspringen; Registerseiten markieren | `page_map` je Band |
+| **P2** Gliederung | Deckel und Leerseiten aus den Manifest-`structures` (e-rara) bzw. per Bildanteil (MDZ/archive) überspringen; Registerseiten markieren | **erledigt 19.12.2026** (s. unten) |
 | **P3** Vollauf Welle 1 | 8 909 Seiten über die Vorrang-Steuerung | alle Seiten `ok` |
 | **P4** Stücke, TEI, Site Welle 1 | Hidber und Regesten der Archive zuerst (Regestenprofil, am einfachsten zu gliedern) | 50 Stücke von Hand richtig; Site öffentlich |
 | **P5** Verweisnetz | `werke.tsv` → Stückanker; SSRQ-`ref_konkordanz` → Stücke | Links aus SSRQ/QW auf Stücke |
@@ -170,6 +170,23 @@ Daraus folgt:
 - **Entscheid für den Vollauf:** Tschudi mit `c1600` und `smr-v2`; alle anderen Werke `w1600` mit `smr-v1`, bis
   eine Handabschrift von Kopp (und eine Antiqua-Seite) zeigt, dass v2 dort nicht schadet. Zeitbedarf `c1600`:
   zwei Aufrufe je Seite, 58 s statt 41 s (Mittel der 3 Tschudi-Seiten).
+
+**P2-Ergebnis (19.12.2026):**
+- **e-rara** (15 Bände): `python -m smr.pagemap build` liest die `structures` der Manifeste; jede Seite bekommt das
+  Label des kleinsten Abschnitts, der sie enthält. `config/page_map.tsv`: 1 422 Seiten mit Rolle, davon 140 Deckel
+  (Vorderdeckel/Rückdeckel mit Spiegel und Vorsatz), 76 Titel, 150 Inhalt, 299 Vorwort/Einleitung, 757 Register.
+  `pagemap apply` setzt die Deckel in `pages.db` auf `skip`. Stichprobe am Bild: Deckel, Vorsätze, Leerblätter;
+  Tschudis Frontispiz liegt nicht im Deckelabschnitt und wird gelesen.
+- **MDZ und archive.org** (53 Bände, 28 795 Seiten): keine `structures`, nur laufende Nummern als Seitenlabel.
+  Stattdessen prüft der Vollauf jedes Bild vor dem Modellaufruf: `ink_score` (Anteil starker Kanten, 200 px breit,
+  Ränder weg). Unter 0,002 → Status `blank`, kein Modellaufruf, kein zusätzlicher Download. Gemessen: Leerseiten und
+  Deckel ≤ 0,0007, Textseiten ≥ 0,04 (alle 72 Stichprobenseiten darüber). Dazwischen (0,002–0,015) liegen
+  Bibliotheksschilder, Stempel und Signaturen; sie werden gelesen, ebenso marmorierte Deckel (0,04) und die
+  Google-Hinweisseite der archive.org-Scans: diese drei erkennt erst der Text.
+- **Register** in MDZ- und archive.org-Bänden werden nach dem Lesen markiert: Seiten mit überwiegend `[INDEX]`-
+  Blöcken. Register werden gelesen (Personen und Orte für das gemeinsame Register), aber nicht in Stücke zerlegt.
+- Der Vollauf nimmt Variante und Prompt je Werk aus `RUN_SETTINGS` (P1-Entscheid: Tschudi `c1600` + `smr-v2`,
+  sonst `w1600` + `smr-v1`).
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.

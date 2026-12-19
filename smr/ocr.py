@@ -96,7 +96,7 @@ column): transcribe ONLY that column, top to bottom; marginal notes beside it be
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pages (
   volume TEXT NOT NULL, page INTEGER NOT NULL, work TEXT,
-  status TEXT NOT NULL DEFAULT 'pending',               -- pending | ok | truncated | empty | error | skip | hold
+  status TEXT NOT NULL DEFAULT 'pending',               -- pending | ok | blank | truncated | empty | error | skip | hold
   text TEXT, model TEXT, prompt TEXT, variant TEXT, finish TEXT,
   prompt_tokens INTEGER, completion_tokens INTEGER, seconds REAL,
   error TEXT, attempts INTEGER NOT NULL DEFAULT 0, updated TEXT,
@@ -328,12 +328,55 @@ def _column_images(v: str, p: int, width: int) -> list[tuple[bytes, int, int]]:
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=92)
         out.append((buf.getvalue(), im.width, im.height))
-    return out if len(out) == 2 else [out[0]]
+    return out
+
+
+# P1 decision (PLAN.md §3): Tschudi in columns with smr-v2; every other work whole pages with smr-v1.
+RUN_SETTINGS = {"tschudi": ("c1600", "smr-v2")}
+BLANK_INK = 0.002   # P2: below this share of edge pixels a page is blank (blank pages <= 0.0007, text >= 0.04)
+
+
+def ink_score(img: bytes) -> float:
+    """Share of strong horizontal edges in the page (200 px wide, margins cut): ~0 blank, >= 0.04 printed text."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(io.BytesIO(img)).convert("L")
+    im = im.resize((200, max(1, round(im.height * 200 / im.width))))
+    a = np.asarray(im, dtype=np.float32)
+    h, w = a.shape
+    a = a[int(h * .06):int(h * .94), int(w * .08):int(w * .92)]
+    return float((np.abs(np.diff(a, axis=1)) > 25).mean())
+
+
+def read_page(cl, v: str, p: int, work: str, variant: str, version: str, model: str = config.OCR_MODEL,
+              attempt: int = 0, skip_blank: bool = False) -> dict:
+    """Read one page. variant w<N>: whole page N px wide; c<N>: the two columns separately, each <= N px.
+    skip_blank: a page without ink (ink_score < BLANK_INK) is returned as status 'blank' without a model call."""
+    if variant.startswith("c"):
+        cols = _column_images(v, p, int(variant[1:]))
+        names = ("left", "right") if len(cols) == 2 else (None,)
+        parts = [(img, "image/jpeg", w, h, col) for (img, w, h), col in zip(cols, names)]
+    else:
+        img, mime, w, h = page_image(v, p, variant)
+        parts = [(img, mime, w, h, None)]
+    base = {"version": version, "img_w": parts[0][2], "img_h": parts[0][3]}
+    if skip_blank:
+        ink = max(ink_score(x[0]) for x in parts)
+        if ink < BLANK_INK:
+            return {**base, "status": "blank", "text": "[BLANK]", "finish": f"ink={ink:.4f}", "prompt_tokens": 0,
+                    "completion_tokens": 0, "seconds": 0.0}
+    rs = []
+    for img, mime, _, _, col in parts:
+        _, prompt = prompt_for(work, version, col)
+        rs.append(ocr_image(cl, img, mime, prompt, model, attempt=attempt))
+    bad = [r["status"] for r in rs if r["status"] != "ok"]
+    return {**base, "status": bad[0] if bad else "ok", "text": "\n\n".join(r["text"] or "" for r in rs),
+            "finish": ",".join(str(r["finish"]) for r in rs),
+            **{k: sum(r[k] or 0 for r in rs) for k in ("prompt_tokens", "completion_tokens", "seconds")}}
 
 
 def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, version: str = PROMPT_VERSION) -> None:
-    """Read the sample pages. variant w<N>: whole page N px wide; c<N>: the two columns separately, each <= N px.
-    The trial row's variant is '<variant>' for smr-v1 and '<variant>+<version>' otherwise."""
+    """Read the sample pages into `trials`; the row's variant is '<variant>' for smr-v1, else '<variant>+<version>'."""
     key = variant if version == "smr-v1" else f"{variant}+{version}"
     done = {(v, p) for v, p in con.execute("SELECT volume, page FROM trials WHERE variant=? AND status='ok'", (key,))}
     jobs = [(r["volume"], int(r["page"])) for r in _tsv(sample) if (r["volume"], int(r["page"])) not in done]
@@ -342,27 +385,14 @@ def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, version
 
     def one(v, p):
         try:
-            if variant.startswith("c"):
-                cols = _column_images(v, p, int(variant[1:]))
-                names = ("left", "right") if len(cols) == 2 else (None,)
-                parts = [(img, "image/jpeg", w, h, col) for (img, w, h), col in zip(cols, names)]
-            else:
-                img, mime, w, h = page_image(v, p, variant)
-                parts = [(img, mime, w, h, None)]
+            res = read_page(cl, v, p, _work_of(v), variant, version, model)
         except Exception as e:  # noqa: BLE001 - one unreachable image must not stop the sample
             return v, p, f"error: {type(e).__name__}", None
-        rs = []
-        for img, mime, w, h, col in parts:
-            prompt_version, prompt = prompt_for(_work_of(v), version, col)
-            rs.append(ocr_image(cl, img, mime, prompt, model))
-        bad = [r["status"] for r in rs if r["status"] != "ok"]
-        res = {"status": bad[0] if bad else "ok", "text": "\n\n".join(r["text"] or "" for r in rs),
-               "finish": ",".join(str(r["finish"]) for r in rs),
-               **{k: sum(r[k] or 0 for r in rs) for k in ("prompt_tokens", "completion_tokens", "seconds")}}
         with _lock:
             con.execute("INSERT OR REPLACE INTO trials VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))",
-                        (v, p, key, model, res["status"], res["text"], prompt_version, res["finish"], parts[0][2],
-                         parts[0][3], res["prompt_tokens"], res["completion_tokens"], round(res["seconds"], 1), None))
+                        (v, p, key, model, res["status"], res["text"], res["version"], res["finish"], res["img_w"],
+                         res["img_h"], res["prompt_tokens"], res["completion_tokens"], round(res["seconds"], 1),
+                         None))
             con.commit()
         return v, p, res["status"], round(res["seconds"], 1)
 
@@ -371,30 +401,33 @@ def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, version
             print(*f.result(), flush=True)
 
 
-def cmd_run(con, work: str | None, limit: int | None, workers: int, variant: str, max_attempts: int = 3) -> None:
+def cmd_run(con, work: str | None, limit: int | None, workers: int, variant: str | None = None,
+            max_attempts: int = 3) -> None:
+    """Read pending pages. Variant and prompt per work from RUN_SETTINGS (default w1600, smr-v1), unless --variant.
+    Blank pages are recognised from the image and get status 'blank' without a model call."""
     q = "SELECT volume, page, work, attempts FROM pages WHERE status IN ('pending','error','truncated') AND attempts<?"
     args: list = [max_attempts]
     if work:
         q += " AND work=?"
         args.append(work)
     todo = con.execute(q + " ORDER BY volume, page" + (f" LIMIT {int(limit)}" if limit else ""), args).fetchall()
-    print(f"{len(todo)} pages, {workers} workers, {config.OCR_MODEL}, {variant}", flush=True)
+    print(f"{len(todo)} pages, {workers} workers, {config.OCR_MODEL}", flush=True)
     cl = client()
 
     def one(v, p, wk, att):
-        version, prompt = prompt_for(wk)
+        var, version = RUN_SETTINGS.get(wk, ("w1600", "smr-v1"))
+        var = variant or var
         try:
-            img, mime, _, _ = page_image(v, p, variant)
-            res = ocr_image(cl, img, mime, prompt, attempt=att)
+            res = read_page(cl, v, p, wk, var, version, attempt=att, skip_blank=True)
             err = None
         except Exception as e:  # noqa: BLE001
-            res, err = {"status": "error", "text": None, "finish": None, "seconds": None,
+            res, err = {"status": "error", "text": None, "finish": None, "seconds": None, "version": version,
                         "prompt_tokens": None, "completion_tokens": None}, f"{type(e).__name__}: {e}"[:500]
         with _lock:
             con.execute("""UPDATE pages SET status=?, text=?, model=?, prompt=?, variant=?, finish=?, prompt_tokens=?,
                            completion_tokens=?, seconds=?, error=?, attempts=attempts+1, updated=datetime('now')
                            WHERE volume=? AND page=?""",
-                        (res["status"], res["text"], config.OCR_MODEL, version, variant, res["finish"],
+                        (res["status"], res["text"], config.OCR_MODEL, res["version"], var, res["finish"],
                          res["prompt_tokens"], res["completion_tokens"], res["seconds"], err, v, p))
             con.commit()
         return v, p, res["status"]
@@ -426,7 +459,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--work")
     r.add_argument("--limit", type=int)
     r.add_argument("--workers", type=int, default=config.WORKERS)
-    r.add_argument("--variant", default="w1600")
+    r.add_argument("--variant", help="override RUN_SETTINGS (default per work)")
     sub.add_parser("status")
     a = ap.parse_args(argv)
     if a.cmd == "sample":
