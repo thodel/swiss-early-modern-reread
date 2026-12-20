@@ -1,5 +1,7 @@
 # Medieval and Early Modern Swiss Materials (reread)
 
+Repository: `thodel/swiss-early-modern-reread` (private).
+
 This project re-reads the printed charter editions, regest works, record collections and chronicle editions of the
 18th to early 20th century. These are the works most often cited in SSRQ, EA, QW, QSG and FRB. The pages are read
 from free IIIF scans (e-rara, MDZ, archive.org) with qwen3.8-27b on GPUStack, then turned into TEI per volume and

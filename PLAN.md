@@ -58,7 +58,7 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 
 ## 2. Architektur
 
-**Ein Repo** (`swiss-materials-reread`) für Code, Konfiguration und Website (Pages aus `/docs`), wie beim FRB.
+**Ein Repo** ([`thodel/swiss-early-modern-reread`](https://github.com/thodel/swiss-early-modern-reread), privat; lokaler Ordner `~/Repos/swiss-materials-reread`) für Code, Konfiguration und Website (Pages aus `/docs`), wie beim FRB.
 `smr` ist das Paket; es ist von `frb_print` abgeleitet, aber auf viele Werke ausgelegt:
 
 | Stufe | Modul | Herkunft | Stand |
@@ -208,8 +208,8 @@ Daraus folgt:
 
 ## 5. Offene Entscheide
 
-1. Repo-Name und Sichtbarkeit: lokal angelegt als `swiss-materials-reread`, noch nicht auf GitHub.
-2. Reihenfolge innerhalb von Welle 1 (Vorschlag: Hidber, Regesten der Archive, Justinger, Anshelm, Steck/Tobler, Tschudi).
+1. ~~Repo-Name und Sichtbarkeit~~: entschieden 20.12.2026, `thodel/swiss-early-modern-reread`, privat.
+2. ~~Reihenfolge innerhalb von Welle 1~~: der Vollauf geht nach Band (Alphabet), Welle 1 läuft seit 19.12.2026.
 3. Gehört das UB Zürich hierher? Dafür bräuchte es eine Klärung mit dem Staatsarchiv Zürich (Scans, Rechte Bd. 12–13).
 
 ## 6. Befehle
