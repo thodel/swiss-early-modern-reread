@@ -43,7 +43,8 @@ def cer(ref: str, hyp: str) -> float:
 
 con = sqlite3.connect(config.DB_PATH)
 for g in sorted(GOLD.glob("*.txt")):
-    vol, page = g.stem.split("_")[0], int(g.stem.split("_")[1])
+    vol, page, _ = re.fullmatch(r"(.+)_(\d+)_([a-z]+)", g.stem).groups()
+    page = int(page)
     ref = norm(g.read_text())
     print(f"\n{g.stem} ({len(ref)} chars)")
     for variant, prompt, status, text in con.execute(

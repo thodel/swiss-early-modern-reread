@@ -163,12 +163,13 @@ Daraus folgt:
     als ⟦m:…⟧ (nur Chroniken: auf der Registerseite Mohr CD I, S. 361 trieb diese Regel das Modell
     reproduzierbar in eine Zahlenschleife), Punktreihen höchstens drei Punkte.
   - Verworfen: «ſ nie als f» liess Mohr CD (Antiqua mit langem ſ) gerade ſ als f lesen («difem», «probft»).
-  - Kopp (Fraktur, einspaltig): v2 ändert viel, aber nicht klar zum Besseren (richtig «vorgesetzten», falsch
-    «Eigenthum» für «Eigenschaft»). Für eine Entscheidung fehlt eine Handabschrift von Kopp.
+  - Kopp (Fraktur 1835, einspaltig), gemessen 20.12.2026 an 42 von Hand abgeschriebenen Zeilen (S. 95 und 157,
+    `config/gold/KOPP_1_*`, Entwurf zur Prüfung): v1 1,4 % / 0,7 %, v2 2,3 % / 0,4 % CER. Kein Gewinn durch v2;
+    Kopp und die übrige Fraktur des 19. Jahrhunderts bleiben bei v1.
   - Weech I, S. 456 (Siegelumschrift mit Punktreihen) bricht in allen Varianten in eine Punktschleife; solche
     Seiten kommen auf eine Liste für Handkorrektur, der Vollauf versucht sie einmal mit Temperatur 0,3.
-- **Entscheid für den Vollauf:** Tschudi mit `c1600` und `smr-v2`; alle anderen Werke `w1600` mit `smr-v1`, bis
-  eine Handabschrift von Kopp (und eine Antiqua-Seite) zeigt, dass v2 dort nicht schadet. Zeitbedarf `c1600`:
+- **Entscheid für den Vollauf:** Tschudi mit `c1600` und `smr-v2`; alle anderen Werke `w1600` mit `smr-v1`
+  (für Kopp am 20.12.2026 bestätigt). Zeitbedarf `c1600`:
   zwei Aufrufe je Seite, 58 s statt 41 s (Mittel der 3 Tschudi-Seiten).
 
 **P2-Ergebnis (19.12.2026):**
