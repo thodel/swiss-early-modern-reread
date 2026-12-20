@@ -48,7 +48,7 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 | Tschudi, QSG NF; UB Zug; UB Zürich 12–13; UB St. Gallen 6; Reg. Habsb. I | geschützt |
 | Appenzeller UB | gemeinfrei, aber kein Digitalisat gefunden |
 | Thurgauisches UB | eigene Analyse: `~/Documents/EA/UBTG_Projektanalyse.md` (nur PDFs, Bd. 4–8 geschützt) |
-| UB Zürich 1–11 | das meistzitierte Werk (2 128 Verweise), Scans aber verstreut (BSB, Google, Hathi), kein geschlossener IIIF-Satz; eigene Klärung (§7) |
+| UB Zürich 1–11 | gehört nicht zum Projekt (Entscheid 20.12.2026): Die Regesten sind ins Archivverzeichnis des Staatsarchivs Zürich aufgenommen und lassen sich dort anbinden, mindestens über archives-quickaccess. Für das Verweisnetz (P5) werden die UBZH-Zitate auf diese Einträge gelenkt statt auf eigene Stücke. |
 
 **Lücken, die später zu füllen sind:**
 - UB Basel 6, 9–11; Lichnowsky 4; Kopp 2; Thommen 1 und 5; Strickler 1, 3, 4; REC 2–5; UB St. Gallen 3–5; Blumer 2
@@ -210,7 +210,7 @@ Daraus folgt:
 
 1. ~~Repo-Name und Sichtbarkeit~~: entschieden 20.12.2026, `thodel/swiss-early-modern-reread`, privat.
 2. ~~Reihenfolge innerhalb von Welle 1~~: der Vollauf geht nach Band (Alphabet), Welle 1 läuft seit 19.12.2026.
-3. Gehört das UB Zürich hierher? Dafür bräuchte es eine Klärung mit dem Staatsarchiv Zürich (Scans, Rechte Bd. 12–13).
+3. ~~Gehört das UB Zürich hierher?~~ Nein, entschieden 20.12.2026: die Regesten stehen im Archivverzeichnis des Staatsarchivs Zürich und werden dort angebunden (mindestens über archives-quickaccess).
 
 ## 6. Befehle
 
