@@ -1,0 +1,275 @@
+"""P4 (draft) — pieces (Stücke) of the regest works: anchors, spans and fields, after frb_print.structure/segment.
+
+Draft for Hidber (Schweizerisches Urkundenregister, profile `regesten`); the FRB stages are the template once their
+50-piece hand check is signed off (PLAN.md §2a). The page text (stage 1) of a Hidber entry looks like
+
+  [HEADING] 726.
+  [DATE]    877. März 18. Cham. — Aebtissin Bertha schenkt den Klosterfrauen
+  [TEXT]    des Fraumünsters zu Zürich den … Besitz …
+  [ARCHIVE] Zürich, Staatsarch. (Copie aus dem 12. Jh.). — Grandidier, Hist. … Neugart 1, 410.
+
+Anchors: a HEADING whose first line is a number (`726.`) is a candidate; the numbering runs without gaps over both
+volumes, so `track` (from frb_print.structure) keeps the candidates that continue it, which drops the year in the
+running head (`877.`, also read as HEADING). A candidate counts only if a DATE block follows it on the page: a
+year in the running head is followed by text or the next number. The model labels the date line now and then as TEXT; a TEXT
+block that starts with a year counts as the date line too.
+
+Spans: from the anchor to the block before the next one, across pages; HEADER blocks and rejected candidates are left
+out; register and front pages (config/page_map.tsv) are not read.
+
+Fields per piece (out/pieces/<work>.jsonl):
+  id (`hidber-726`), nr, volume, page_from/to (canvas), printed_from/to
+  date     smr.dates.parse of the date part of the DATE line (before ` — `, without brackets), plus `place`
+  regest   the rest of the DATE line and the TEXT blocks, joined, line-end hyphens removed
+  archive  the part of the ARCHIVE blocks before ` — ` (where the document is kept); `prints` the part after it
+  notes    NOTES/REMARK blocks
+
+  python -m smr.pieces build --work hidber      # writes out/pieces/hidber.jsonl and prints the checks
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import re
+import sqlite3
+from pathlib import Path
+from typing import NamedTuple
+
+from . import config, dates, pagemap
+from .ocr import inventory
+
+BLOCK = re.compile(r"^\[([A-Z]+)\]\s*$", re.MULTILINE)
+NR_FIRST = re.compile(r"^(\d{1,4})([a-z]?)\.(?:\s|$)")
+NR_LINE = re.compile(r"^(\d{1,4})([a-z]?)\.$")
+YEAR_START = re.compile(r"^(?:\(?(?:Um|Vor|Nach|Zwischen|C\.|Ca\.)\s+)?\d{3,4}\b", re.IGNORECASE)
+WINDOW = 5
+RESTART = 3         # this many rejected candidates in a row that count up by one re-anchor the numbering
+OUT = Path("out/pieces")
+
+
+class Block(NamedTuple):
+    page: int
+    pos: int
+    label: str
+    body: str
+
+
+class Cand(NamedTuple):
+    page: int
+    pos: int
+    n: int
+    suffix: str
+    raw: str
+    volume: str = ""
+
+
+def blocks(text: str) -> list[tuple[str, str]]:
+    parts = BLOCK.split(text)
+    return [(parts[i], parts[i + 1].strip("\n")) for i in range(1, len(parts) - 1, 2)]
+
+
+def printed_page(text: str) -> int | None:
+    for label, body in blocks(text):
+        if label == "HEADER":
+            nums = [int(t) for t in re.findall(r"\b\d{1,4}\b", body) if 0 < int(t) < 1000]
+            return nums[0] if nums else None
+    return None
+
+
+def load(volume: str) -> list[tuple[int, str]]:
+    roles = pagemap.load()
+    con = sqlite3.connect(f"file:{config.DB_PATH}?mode=ro", uri=True, timeout=30)
+    try:
+        rows = con.execute("SELECT page, text FROM pages WHERE volume=? AND status='ok' ORDER BY page",
+                           (volume,)).fetchall()
+    finally:
+        con.close()
+    return [(p, t) for p, t in rows if t and roles.get((volume, p)) not in ("register", "front", "title", "contents")]
+
+
+def stream(volume: str) -> list[Block]:
+    return [Block(p, i, lab, body) for p, t in load(volume) for i, (lab, body) in enumerate(blocks(t))]
+
+
+def _lines(body: str) -> list[str]:
+    return [x.strip() for x in body.split("\n") if x.strip()]
+
+
+def is_date_block(b: Block | None) -> bool:
+    if b is None:
+        return False
+    ls = _lines(b.body)
+    if ls and NR_LINE.match(ls[0]) and len(ls) > 1:          # `262.` then the date line, in one block
+        ls = ls[1:]
+    first = NR_AS_YEAR.sub(r"\1. ", ls[0]) if ls else ""
+    return b.label == "DATE" or (b.label == "TEXT" and bool(YEAR_START.match(first)))
+
+
+def candidates(bl: list[Block], volume: str) -> list[tuple[int, Cand]]:
+    """(index in the stream, candidate): HEADING blocks starting with a number and followed by a date line."""
+    out = []
+    for i, b in enumerate(bl):
+        ls = _lines(b.body)
+        if not ls:
+            continue
+        if b.label == "HEADING":
+            # the number alone, or the running-head year above it (`802.` / `203.`): the last line counts
+            m = NR_LINE.match(ls[-1]) or (len(ls) == 1 and NR_FIRST.match(ls[0]))
+            nxt = bl[i + 1] if i + 1 < len(bl) else None
+            if m and nxt is not None and nxt.page == b.page and is_date_block(nxt):
+                out.append((i, Cand(b.page, b.pos, int(m.group(1)), m.group(2), ls[-1][:40], volume)))
+        elif b.label in ("DATE", "TEXT") and len(ls) > 1 and (m := NR_LINE.match(ls[0])) and is_date_block(b):
+            out.append((i, Cand(b.page, b.pos, int(m.group(1)), m.group(2), ls[0], volume)))   # `262.` + date line
+    return out
+
+
+def track(cands: list[tuple[int, Cand]], start: int = 0) -> tuple[list[tuple[int, Cand]], list[tuple[int, Cand]]]:
+    """Keep the candidates that continue the numbering (next number at most WINDOW ahead); (accepted, rejected).
+    After frb_print.structure.track, one series: RESTART rejected candidates in a row that count up by one are taken
+    and re-anchor the walk (a stretch of numbers the model missed or misread)."""
+    acc, rej, streak, last = [], [], [], start
+    for i, c in cands:
+        if last < c.n <= last + WINDOW or (acc and c.n == last and c.suffix > acc[-1][1].suffix):
+            acc.append((i, c))
+            last, streak = c.n, []
+        else:
+            rej.append((i, c))
+            streak.append((i, c))
+            tail = streak[-RESTART:]
+            if len(tail) == RESTART and all(b[1].n == a[1].n + 1 for a, b in itertools.pairwise(tail)) \
+                    and tail[0][1].n > last:
+                acc += tail
+                rej = [r for r in rej if r not in tail]
+                last, streak = tail[-1][1].n, []
+    acc.sort(key=lambda x: x[0])
+    return acc, rej
+
+
+def implied(bl: list[Block], acc: list[tuple[int, Cand]], rejected: set[int]) -> list[tuple[int, Cand]]:
+    """Anchors for numbers the model left out: between two accepted anchors with a gap of k numbers, a date line
+    that follows an ARCHIVE block (without a number in between) starts a piece; if there are exactly k of them they get
+    the missing numbers in order (`raw` = "implied")."""
+    out = list(acc)
+    for (i, a), (j, b) in itertools.pairwise(acc):
+        k = b.n - a.n - 1
+        if k < 1:
+            continue
+        starts = [m for m in range(i + 2, j) if m not in rejected and is_date_block(bl[m])
+                  and bl[m - 1].label in ("ARCHIVE", "NOTES", "REMARK")]
+        if len(starts) == k:
+            out += [(m, Cand(bl[m].page, bl[m].pos, a.n + q, "", "implied", a.volume)) for q, m in enumerate(starts, 1)]
+    return sorted(out, key=lambda x: x[0])
+
+
+def _join(lines: list[str]) -> str:
+    t = "\n".join(x.strip() for x in lines if x.strip())
+    t = re.sub(r"-\n(?=[a-zäöüß])", "", t)          # line-end hyphen inside a word
+    return re.sub(r"\s*\n\s*", " ", t).strip()
+
+
+DASH = re.compile(r"\s+[—–-]\s+|—")
+NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4})⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
+
+
+def date_part(line: str) -> tuple[str, str]:
+    """`877. März 18. Cham. — Aebtissin …` -> (`877. März 18. Cham.`, `Aebtissin …`). The dash is read as —, – or -."""
+    line = NR_AS_YEAR.sub(r"\1. ", line)
+    parts = DASH.split(line, maxsplit=1)
+    return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
+
+
+# the archive line when the model labelled it TEXT: `… gegen Zins. St. Gallen, Stiftsarch. — Cod. Tradd. 106 …`
+TAIL_ARCHIVE = re.compile(r"(?:(?<=[.)?!]\s)|^)([A-ZÄÖÜ][^.—]{0,60}?(?:[Aa]rch|[Bb]ibl|Copie|Abschrift)[^—]{0,80}?)\s*—\s*(.*)$")
+
+
+def split_tail_archive(regest: str) -> tuple[str, str, str]:
+    """(regest, archive, prints) if the regest ends with an archive line, else (regest, "", "")."""
+    m = TAIL_ARCHIVE.search(regest)
+    if not m or m.start() < 20:
+        return regest, "", ""
+    start = m.start()
+    if ab := re.search(r"(?:^|\s)((?:St|Ste|S)\.)\s$", regest[:start]):   # `St. Gallen`, not a sentence end
+        start = ab.start(1)
+    return regest[:start].strip(), (regest[start:m.start()] + m.group(1)).strip(), m.group(2).strip()
+
+
+def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None], volume: str) -> dict:
+    date_line, regest, archive, prints, notes, other = "", [], [], [], [], []
+    for b in span:
+        if not date_line and not regest and is_date_block(b):
+            ls = _lines(b.body)
+            if NR_LINE.match(ls[0]) and len(ls) > 1:
+                ls = ls[1:]
+            date_line = _join(ls)
+        elif b.label in ("TEXT", "DATE"):
+            regest.append(b.body)
+        elif b.label == "ARCHIVE":
+            a, _, p = b.body.replace("\n", " ").partition(" — ")
+            archive.append(a.strip())
+            prints.append(p.strip())
+        elif b.label in ("NOTES", "REMARK"):
+            notes.append(_join(b.body.split("\n")))
+        elif b.label != "HEADING":
+            other.append(f"[{b.label}] {b.body[:80]}")
+    head, first = date_part(date_line)
+    d = dates.parse(re.sub(r"\([^)]*\)?", " ", head))
+    pages = [b.page for b in span]
+    reg = _join(([first] if first else []) + "\n".join(regest).split("\n"))
+    if not archive:
+        reg, a, pr = split_tail_archive(reg)
+        archive, prints = [a], [pr]
+    return {"id": f"{work}-{nr}", "nr": nr, "volume": volume, "page_from": min(pages), "page_to": max(pages),
+            "printed_from": printed.get(min(pages)), "printed_to": printed.get(max(pages)),
+            "date": {**d, "line": head}, "regest": reg,
+            "archive": " ".join(x for x in archive if x), "prints": " ".join(x for x in prints if x),
+            "notes": notes, "other": other}
+
+
+def build(work: str) -> tuple[list[dict], dict]:
+    vols = [v["volume"] for v in inventory() if v["work"] == work]
+    recs, rejected, last = [], [], 0
+    for vol in vols:
+        bl = stream(vol)
+        printed = {p: printed_page(t) for p, t in load(vol)}
+        acc, rej = track(candidates(bl, vol), last)
+        acc = implied(bl, acc, {i for i, _ in rej})
+        rejected += [c for _, c in rej]
+        if acc:
+            last = acc[-1][1].n
+        idx = [i for i, _ in acc] + [len(bl)]
+        skip = {i for i, _ in rej}
+        for (i, c), j in zip(acc, idx[1:]):
+            span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip]
+            recs.append({**piece(work, f"{c.n}{c.suffix}", span, printed, vol),
+                         "via": "implied" if c.raw == "implied" else "heading"})
+    nums = [int(re.match(r"\d+", r["nr"]).group()) for r in recs]
+    missing = [n for a, b in itertools.pairwise(nums) for n in range(a + 1, b)]
+    checks = {"pieces": len(recs), "first": nums[0] if nums else None, "last": nums[-1] if nums else None,
+              "missing": missing, "rejected": len(rejected),
+              "implied": sum(r["via"] == "implied" for r in recs),
+              "no_date": [r["id"] for r in recs if not r["date"]["ok"]],
+              "no_regest": [r["id"] for r in recs if not r["regest"]],
+              "no_archive": [r["id"] for r in recs if not r["archive"] and not r["prints"]],
+              "long": [r["id"] for r in recs if r["page_to"] - r["page_from"] > 2],
+              "date_order": [r["id"] for a, r in itertools.pairwise(recs)
+                             if a["date"]["from"] and r["date"]["from"] and r["date"]["from"][:4] < a["date"]["from"][:4]]}
+    return recs, checks
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["build"])
+    ap.add_argument("--work", default="hidber")
+    a = ap.parse_args()
+    recs, checks = build(a.work)
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / f"{a.work}.jsonl").open("w") as fh:
+        for r in recs:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    for k, v in checks.items():
+        print(f"{k:11} {len(v) if isinstance(v, list) else v}" + (f"  {v[:15]}" if isinstance(v, list) and v else ""))
+
+
+if __name__ == "__main__":
+    main()

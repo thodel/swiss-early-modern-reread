@@ -189,6 +189,21 @@ Daraus folgt:
 - Der Vollauf nimmt Variante und Prompt je Werk aus `RUN_SETTINGS` (P1-Entscheid: Tschudi `c1600` + `smr-v2`,
   sonst `w1600` + `smr-v1`).
 
+**P4-Entwurf Hidber (21.12.2026, `smr/pieces.py`, `python -m smr.pieces build --work hidber`):** Stücke nach dem
+Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zählung fortsetzen müssen; Datumsparser aus
+`frb_print.dates` kopiert, Monatskürzel ergänzt). Ergebnis `out/pieces/hidber.jsonl`:
+- **2 713 Stücke**, Nr. 1–2814 über beide Bände (Hidber endet 1200), 101 Nummern fehlen (3,6 %), 63 Kandidaten
+  verworfen (meist Kolumnentitel-Jahre), 7 Nummern erschlossen (Datumszeile nach Archivblock, Lücke passt genau).
+- Datum gelesen bei allen bis auf 3, Regest bei allen bis auf 7; Archiv und Drucke getrennt bei allen bis auf 170
+  (dort steht die Zeile ohne Archiv oder länger im Regest).
+- Lesemuster, die der Prompt `smr-v1` erzeugt und die der Zerleger auffängt: Jahr als `⟦nr:726⟧` (der Prompt
+  verlangt die Stücknummer an dieser Stelle), Datumszeile als `[TEXT]`, Jahr und Nummer in einem Kopfblock
+  («802.\n203.»), Nummer oben im Datumsblock, Gedankenstrich als « - ».
+- Stichprobe am Bild (S. 48, Nr. 257–259): Felder stimmen; Lesefehler der OCR («Gundbirce», «weiteren» für
+  «weitern») bleiben.
+- Offen: die 101 fehlenden Nummern einzeln ansehen; 14 Stücke über mehr als drei Seiten prüfen; Personen und Orte
+  (wie FRB, sobald dort abgenommen); Abgleich mit den Konkordanztabellen in Hidber II (Wartmann, Neugart).
+
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.
 - Alle drei Wellen: 42 948 Seiten, 2–3 Wochen Lauf in Abschnitten.

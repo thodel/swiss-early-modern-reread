@@ -1,0 +1,38 @@
+from smr.pieces import Block, candidates, date_part, implied, split_tail_archive, track
+
+
+def test_date_part_dashes_and_year_tag():
+    assert date_part("877. März 18. Cham. — Aebtissin Bertha schenkt") == ("877. März 18. Cham.", "Aebtissin Bertha schenkt")
+    assert date_part("800. Egringen. - Wolfpot überträgt") == ("800. Egringen.", "Wolfpot überträgt")
+    assert date_part("⟦nr:726⟧ Apr. 2. Pavia.")[0] == "726. Apr. 2. Pavia."
+
+
+def test_tail_archive_keeps_st_gallen():
+    r, a, p = split_tail_archive("Salvianus schenkt an Folquin ein Feld zu Valors. St. Gallen, Stiftsarch. — Cod. Tradd. 148.")
+    assert r.endswith("zu Valors.") and a == "St. Gallen, Stiftsarch." and p == "Cod. Tradd. 148."
+
+
+def _page(blocks, page=1):
+    return [Block(page, i, lab, body) for i, (lab, body) in enumerate(blocks)]
+
+
+def test_candidates_year_heading_and_number_in_date_block():
+    bl = _page([("HEADER", "48"), ("HEADING", "877."), ("TEXT", "des Fraumünsters zu Zürich"),
+                ("HEADING", "802.\n203."), ("TEXT", "802. Juni 22. Zarten. — Waltger"), ("ARCHIVE", "St. Gallen"),
+                ("DATE", "262.\n⟦nr:815⟧ Dec. 14. Aachen. — Kaiser"), ("ARCHIVE", "Strassburg")])
+    assert [c.n for _, c in candidates(bl, "V")] == [203, 262]
+
+
+def test_track_window_and_restart():
+    from smr.pieces import Cand
+    cs = [(i, Cand(1, i, n, "", str(n))) for i, n in enumerate([1, 2, 877, 3, 40, 41, 42, 43])]
+    acc, rej = track(cs)
+    assert [c.n for _, c in acc] == [1, 2, 3, 40, 41, 42, 43] and [c.n for _, c in rej] == [877]
+
+
+def test_implied_fills_a_left_out_number():
+    from smr.pieces import Cand
+    bl = _page([("HEADING", "10."), ("DATE", "900. Mai 1."), ("ARCHIVE", "A"),
+                ("DATE", "900. Mai 2."), ("ARCHIVE", "B"), ("HEADING", "12."), ("DATE", "900. Mai 3.")])
+    acc = [(0, Cand(1, 0, 10, "", "10.")), (5, Cand(1, 5, 12, "", "12."))]
+    assert [c.n for _, c in implied(bl, acc, set())] == [10, 11, 12]
