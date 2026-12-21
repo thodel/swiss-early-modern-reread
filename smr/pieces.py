@@ -29,6 +29,7 @@ Fields per piece (out/pieces/<work>.jsonl):
 from __future__ import annotations
 
 import argparse
+import csv
 import itertools
 import json
 import re
@@ -201,7 +202,7 @@ def _join(lines: list[str]) -> str:
 
 # not inside a year range: `996—1017.`, `720 — 737.`
 DASH = re.compile(r"\s+[—–-]\s+(?!\d{3,4}[.?\s(])|(?<!\d)—(?!\s*\d{3,4}[.?\s(])|—(?!\d)(?!\s*\d{3,4}[.?\s(])")
-NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4}\??)⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
+NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4}(?:[-–—]\d{3,4})?\??)⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
 
 
 NO_DASH = re.compile(r"^(\(?\d{3,4}\??\.?)\s+(?!(?:Jan|Febr?|März|Apr|Mai|Juni|Juli|Aug|Sept?|Oct|Okt|Nov|Dec|Dez|Um|Vor|Nach|"
@@ -217,14 +218,47 @@ def date_part(line: str) -> tuple[str, str]:
     return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
 
 
+ABBR = re.compile(r"^(?:[A-ZÄÖÜ]|St|Ste|Jan|Febr?|Apr|Aug|Sept?|Oct|Okt|Nov|Dec|Dez|Abt|Bisch|Gr|Hl|hl|d|v|u|s|n|p|ca|vgl)\.$")
+
+
+def split_run_on(line: str, min_words: int = 7) -> tuple[str, str]:
+    """`835. Febr. 14. Erzbischof Engelbert … setzt …` (date and regest without the dash): cut at the first sentence
+    end outside brackets after which the next sentence has at least min_words words; (line, "") if there is none."""
+    toks, depth, ends = line.split(), 0, []
+    for k, t in enumerate(toks):
+        depth += t.count("(") - t.count(")")
+        if depth <= 0 and re.search(r"[.?)]$", t) and not ABBR.match(t):
+            ends.append(k + 1)
+    for e in ends:
+        rest = toks[e:]
+        if not rest or rest[0].startswith("("):
+            continue
+        n, d = 0, 0
+        for t in rest:
+            d += t.count("(") - t.count(")")
+            n += 1
+            if d <= 0 and t.endswith((".", "?")) and not ABBR.match(t):
+                break
+        if n >= min_words:
+            return " ".join(toks[:e]), " ".join(rest)
+    return line, ""
+
+
 # the archive line when the model labelled it TEXT: `… gegen Zins. St. Gallen, Stiftsarch. — Cod. Tradd. 106 …`
-TAIL_ARCHIVE = re.compile(r"(?:(?<=[.)?!]\s)|^)([A-ZÄÖÜ][^.—]{0,60}?(?:[Aa]rch|[Bb]ibl|Copie|Abschrift)[^—]{0,80}?)\s*—\s*(.*)$")
+ARCH_WORD = r"(?:[Aa]rc[hb]|[Aa]rh|[Bb]ibl|Copie|Abschrift|Cartul|Jahrzeitb|Nekrolog|Urbar|Vidimus)"
+# `St. Gallen, Stiftsarch. — …`; with a comma the place may be followed by abbreviations: `Strassburg, bischöfl. Arch. — …`
+TAIL_ARCHIVE = re.compile(r"(?:(?<=[.)?!]\s)|^)([A-ZÄÖÜ][^.—]{0,60}?" + ARCH_WORD + r"[^—]{0,80}?"
+                          r"|[A-ZÄÖÜ][^.,—]{1,30},[^—]{0,80}?" + ARCH_WORD + r"[^—]{0,60}?)\s*(?:[—–]|\s-)\s*(.*)$")
+# Hidber names no archive, only prints: `… um 15 Solidi. —. Cod. Tradd. 239.` or `… werde. - Cod. Tradd. 276.`
+TAIL_PRINTS = re.compile(r"(?<=[.)?!])\s*(?:—\.|[—–-](?=\s))\s*((?:(?:\^\{\d+\})?[A-ZÄÖÜ][^—]{0,40}?\d+(?:,\s*\d+)?\.?\s*)+)$")
 
 
 def split_tail_archive(regest: str) -> tuple[str, str, str]:
     """(regest, archive, prints) if the regest ends with an archive line, else (regest, "", "")."""
     m = TAIL_ARCHIVE.search(regest)
     if not m or m.start() < 20:
+        if (q := TAIL_PRINTS.search(regest)) and q.start() >= 20:
+            return regest[:q.start()].strip(), "", q.group(1).strip()
         return regest, "", ""
     start = m.start()
     if ab := re.search(r"(?:^|\s)((?:St|Ste|S)\.)\s$", regest[:start]):   # `St. Gallen`, not a sentence end
@@ -255,11 +289,20 @@ def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None],
     date_line = NR_AS_YEAR.sub(r"\1. ", date_line)
     date_line = re.sub(rf"^{re.escape(nr)}\.\s+(?=\(?\d{{3,4}})", "", date_line)   # `386. 830. Febr. 27.`: number and date on one line
     head, first = date_part(date_line)
+    if not first and not regest and len(head) > 60:
+        head, first = split_run_on(head)
     # Hidber puts a date he infers in brackets: `(811. Sept. 19.)`; elsewhere brackets hold the dating formula
     bare = head[1:].rstrip(".").rstrip(")") if head.startswith("(") else head
     d = dates.parse(re.sub(r"\([^)]*\)?", " ", bare))
     pages = [b.page for b in span]
     reg = re.sub(r"^[—–-]+\s*", "", _join(([first] if first else []) + "\n".join(regest).split("\n")))   # `— Aloin schenkt`: the dash on its own line
+    if not archive and notes and re.search(r"^[—-]\s*[.,]?\s|^—\.|" + ARCH_WORD + r"[^—]{0,80}[—-]\s", notes[0]):
+        line = notes.pop(0)                             # the archive line labelled NOTES
+        if pm := re.match(r"^[—-]\s*[.,]?\s*", line):    # `—. Muratori …`, `— . Tatti …`: no archive, prints only
+            archive, prints = [""], [line[pm.end():].strip()]
+        else:
+            a, pr = (re.split(r"\s[—-]\s", line, maxsplit=1) + [""])[:2]
+            archive, prints = [a.strip()], [pr.strip()]
     if not archive:
         reg, a, pr = split_tail_archive(reg)
         archive, prints = [a], [pr]
@@ -268,6 +311,25 @@ def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None],
             "date": {**d, "line": head}, "regest": reg,
             "archive": " ".join(x for x in archive if x), "prints": " ".join(x for x in prints if x),
             "notes": notes, "other": other}
+
+
+HAND = Path("config/pieces_hand.tsv")
+
+
+def hand(work: str) -> dict[str, dict]:
+    """Corrections by hand, checked against the page image: `date` replaces the date head that is parsed (the line
+    as read stays in date.line_read); `kind` is druck (an error of the print) or ocr (a misreading)."""
+    if not HAND.exists():
+        return {}
+    with HAND.open(newline="") as fh:
+        return {r["nr"]: r for r in csv.DictReader(fh, delimiter="\t") if r["work"] == work}
+
+
+def apply_hand(r: dict, h: dict) -> dict:
+    if h.get("date"):
+        d = dates.parse(re.sub(r"\([^)]*\)?", " ", h["date"]))
+        r = {**r, "date": {**d, "line": h["date"], "line_read": r["date"]["line"]}}
+    return {**r, "hand": {"kind": h["kind"], "note": h["note"]}}
 
 
 def build(work: str) -> tuple[list[dict], dict]:
@@ -289,6 +351,8 @@ def build(work: str) -> tuple[list[dict], dict]:
             span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip]
             recs.append({**piece(work, f"{c.n}{c.suffix}", span, printed, vol),
                          "via": "implied" if c.raw == "implied" else "heading"})
+    fix = hand(work)
+    recs = [apply_hand(r, fix[r["nr"]]) if r["nr"] in fix else r for r in recs]
     nums = [int(re.match(r"\d+", r["nr"]).group()) for r in recs]
     missing = [n for a, b in itertools.pairwise(nums) for n in range(a + 1, b)]
     checks = {"pieces": len(recs), "first": nums[0] if nums else None, "last": nums[-1] if nums else None,

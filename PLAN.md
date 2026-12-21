@@ -195,18 +195,24 @@ Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zäh
 - **alle 2 814 Stücke** (Nr. 1–2814 über beide Bände, Hidber endet 1200), keine Nummer fehlt; 3 Nummern erschlossen
   (2248, im Druck «2448.»; 1499, gelesen «1599.»; 2454, oben auf der Seite nicht gelesen), 59 Kandidaten verworfen
   (Kolumnentitel-Jahre).
-- Datum gelesen bei allen bis auf 3, Regest bei allen bis auf 6; Archiv und Drucke getrennt bei allen bis auf 182
-  (dort steht die Zeile ohne Archiv oder länger im Regest). 3 Stücke springen im Jahr zurück, 7 laufen über mehr als
-  drei Seiten: beides von Hand ansehen.
+- Datum und Regest bei allen 2 814 gelesen; Archiv und Drucke abgetrennt bei allen bis auf 42 (dort hängen die
+  Drucknachweise ohne Trennstrich am Regest, meist lange Literaturlisten). Kein Stück springt mehr im Jahr zurück.
+  7 Stücke laufen über vier bis sechs Seiten; geprüft: echte lange Stücke (Papst- und Kaiserprivilegien), keine
+  übergangene Nummer.
+- Handkorrekturen am Bild in `config/pieces_hand.tsv` (der Text bleibt, wie gelesen; korrigiert wird das ausgewertete
+  Datum, Feld `hand` mit Art und Begründung): Druckfehler 1828 «1045?» (1145), 2303 «1173—1120.» (1173—1200),
+  Nummer 2248 gedruckt «2448.»; Lesefehler 119 «789.» (780).
 - Lesemuster, die der Zerleger auffängt: Nummer ohne Punkt («438», «1106:»); Nummer allein als DATE gelabelt;
   Nummer im Kolumnentitel, wenn das Stück oben auf der Seite beginnt («114 / 859. / 576.»); zu hoch verlesene
   Nummer vor ihrer Folge («1324.» vor 1322, 1323 wird 1321); Jahr als `⟦nr:726⟧` oder `⟦nr:1106?⟧` (der Prompt
   `smr-v1` verlangt die Stücknummer an dieser Stelle); Nummer und Datum in einer Zeile («386. 830. Febr. 27.»);
   Jahresbereich mit Strich («996—1017.», «720 - 737.»); Datum in Klammern als erschlossen («(811. Sept. 19.)»);
-  Gedankenstrich als « - » oder fehlend («1093? Witbert …»).
+  Gedankenstrich als « - » oder fehlend («1093? Witbert …»); Regest ohne Strich nach der Datumsformel
+  («835. Febr. 14. Erzbischof …»); Archivzeile als NOTES gelabelt, mit Abkürzungen im Archivnamen («Cur, bischöfl.
+  Arch.») oder ganz ohne Archiv («—. Cod. Tradd. 239.»).
 - Stichproben am Bild (S. 48 Nr. 257–259; S. 336 Nr. 1320–1322; II S. 221 Nr. 2247–2250): Nummern und Felder stimmen;
   Lesefehler der OCR («Gundbirce», «weiteren» für «weitern») bleiben.
-- Offen: die Fälle ohne Archiv, ohne Regest und mit Jahressprung von Hand ansehen; Personen und Orte (wie FRB,
+- Offen: die 42 Stücke mit Drucknachweisen im Regest; Personen und Orte (wie FRB,
   sobald dort abgenommen); Abgleich mit den Konkordanztabellen in Hidber II (Wartmann, Neugart).
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
