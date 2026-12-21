@@ -192,17 +192,22 @@ Daraus folgt:
 **P4-Entwurf Hidber (21.12.2026, `smr/pieces.py`, `python -m smr.pieces build --work hidber`):** Stücke nach dem
 Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zählung fortsetzen müssen; Datumsparser aus
 `frb_print.dates` kopiert, Monatskürzel ergänzt). Ergebnis `out/pieces/hidber.jsonl`:
-- **2 713 Stücke**, Nr. 1–2814 über beide Bände (Hidber endet 1200), 101 Nummern fehlen (3,6 %), 63 Kandidaten
-  verworfen (meist Kolumnentitel-Jahre), 7 Nummern erschlossen (Datumszeile nach Archivblock, Lücke passt genau).
-- Datum gelesen bei allen bis auf 3, Regest bei allen bis auf 7; Archiv und Drucke getrennt bei allen bis auf 170
-  (dort steht die Zeile ohne Archiv oder länger im Regest).
-- Lesemuster, die der Prompt `smr-v1` erzeugt und die der Zerleger auffängt: Jahr als `⟦nr:726⟧` (der Prompt
-  verlangt die Stücknummer an dieser Stelle), Datumszeile als `[TEXT]`, Jahr und Nummer in einem Kopfblock
-  («802.\n203.»), Nummer oben im Datumsblock, Gedankenstrich als « - ».
-- Stichprobe am Bild (S. 48, Nr. 257–259): Felder stimmen; Lesefehler der OCR («Gundbirce», «weiteren» für
-  «weitern») bleiben.
-- Offen: die 101 fehlenden Nummern einzeln ansehen; 14 Stücke über mehr als drei Seiten prüfen; Personen und Orte
-  (wie FRB, sobald dort abgenommen); Abgleich mit den Konkordanztabellen in Hidber II (Wartmann, Neugart).
+- **alle 2 814 Stücke** (Nr. 1–2814 über beide Bände, Hidber endet 1200), keine Nummer fehlt; 3 Nummern erschlossen
+  (2248, im Druck «2448.»; 1499, gelesen «1599.»; 2454, oben auf der Seite nicht gelesen), 59 Kandidaten verworfen
+  (Kolumnentitel-Jahre).
+- Datum gelesen bei allen bis auf 3, Regest bei allen bis auf 6; Archiv und Drucke getrennt bei allen bis auf 182
+  (dort steht die Zeile ohne Archiv oder länger im Regest). 3 Stücke springen im Jahr zurück, 7 laufen über mehr als
+  drei Seiten: beides von Hand ansehen.
+- Lesemuster, die der Zerleger auffängt: Nummer ohne Punkt («438», «1106:»); Nummer allein als DATE gelabelt;
+  Nummer im Kolumnentitel, wenn das Stück oben auf der Seite beginnt («114 / 859. / 576.»); zu hoch verlesene
+  Nummer vor ihrer Folge («1324.» vor 1322, 1323 wird 1321); Jahr als `⟦nr:726⟧` oder `⟦nr:1106?⟧` (der Prompt
+  `smr-v1` verlangt die Stücknummer an dieser Stelle); Nummer und Datum in einer Zeile («386. 830. Febr. 27.»);
+  Jahresbereich mit Strich («996—1017.», «720 - 737.»); Datum in Klammern als erschlossen («(811. Sept. 19.)»);
+  Gedankenstrich als « - » oder fehlend («1093? Witbert …»).
+- Stichproben am Bild (S. 48 Nr. 257–259; S. 336 Nr. 1320–1322; II S. 221 Nr. 2247–2250): Nummern und Felder stimmen;
+  Lesefehler der OCR («Gundbirce», «weiteren» für «weitern») bleiben.
+- Offen: die Fälle ohne Archiv, ohne Regest und mit Jahressprung von Hand ansehen; Personen und Orte (wie FRB,
+  sobald dort abgenommen); Abgleich mit den Konkordanztabellen in Hidber II (Wartmann, Neugart).
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):
 - Welle 1: 8 909 Seiten, 2–4 Tage Lauf.

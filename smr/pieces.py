@@ -41,8 +41,8 @@ from .ocr import inventory
 
 BLOCK = re.compile(r"^\[([A-Z]+)\]\s*$", re.MULTILINE)
 NR_FIRST = re.compile(r"^(\d{1,4})([a-z]?)\.(?:\s|$)")
-NR_LINE = re.compile(r"^(\d{1,4})([a-z]?)\.$")
-YEAR_START = re.compile(r"^(?:\(?(?:Um|Vor|Nach|Zwischen|C\.|Ca\.)\s+)?\d{3,4}\b", re.IGNORECASE)
+NR_LINE = re.compile(r"^(\d{1,4})([a-z]?)[.:,]?$")        # the number alone on its line; the period is often lost
+YEAR_START = re.compile(r"^\(?(?:(?:Um|Vor|Nach|Zwischen|C\.|Ca\.)\s+)?\d{3,4}\b", re.IGNORECASE)   # also `(811. Sept. 19.)`
 WINDOW = 5
 RESTART = 3         # this many rejected candidates in a row that count up by one re-anchor the numbering
 OUT = Path("out/pieces")
@@ -113,8 +113,14 @@ def candidates(bl: list[Block], volume: str) -> list[tuple[int, Cand]]:
         ls = _lines(b.body)
         if not ls:
             continue
-        if b.label == "HEADING":
-            # the number alone, or the running-head year above it (`802.` / `203.`): the last line counts
+        if b.label == "HEADER" and len(ls) > 1 and NR_LINE.match(ls[-1]):
+            # a piece at the top of a page: its number read into the running head (`114` / `859.` / `576.`)
+            nxt = bl[i + 1] if i + 1 < len(bl) else None
+            m = NR_LINE.match(ls[-1])
+            if nxt is not None and nxt.page == b.page and is_date_block(nxt):
+                out.append((i, Cand(b.page, b.pos, int(m.group(1)), m.group(2), ls[-1], volume)))
+        elif b.label == "HEADING" or (b.label in ("DATE", "TEXT") and len(ls) == 1 and NR_LINE.match(ls[0])):
+            # the number alone (also read as DATE: `1160.`), or the running-head year above it (`802.` / `203.`)
             m = NR_LINE.match(ls[-1]) or (len(ls) == 1 and NR_FIRST.match(ls[0]))
             nxt = bl[i + 1] if i + 1 < len(bl) else None
             if m and nxt is not None and nxt.page == b.page and is_date_block(nxt):
@@ -143,6 +149,26 @@ def track(cands: list[tuple[int, Cand]], start: int = 0) -> tuple[list[tuple[int
                 rej = [r for r in rej if r not in tail]
                 last, streak = tail[-1][1].n, []
     acc.sort(key=lambda x: x[0])
+    return misread(acc, rej)
+
+
+def misread(acc: list[tuple[int, Cand]], rej: list[tuple[int, Cand]]) -> tuple[list, list]:
+    """An anchor read too high (`1324.` for 1321) swallows the run after it (1322, 1323, rejected as going back):
+    when the rejected candidates right after an anchor count up by one from above the anchor before it, they are
+    taken and the misread anchor gets the number before the run (`raw` keeps what was read)."""
+    acc = list(acc)
+    for k in range(1, len(acc)):
+        p, (i, x) = acc[k - 1][1], acc[k]
+        nxt = acc[k + 1][0] if k + 1 < len(acc) else float("inf")
+        run = [(j, c) for j, c in rej if i < j < nxt]
+        if len(run) < 2 or not all(b[1].n == a[1].n + 1 for a, b in itertools.pairwise(run)):
+            continue
+        lo, hi = run[0][1].n, run[-1][1].n
+        if p.n < lo - 1 < x.n and hi < (acc[k + 1][1].n if k + 1 < len(acc) else hi + 1):
+            acc[k] = (i, Cand(x.page, x.pos, lo - 1, "", f"misread:{x.raw}", x.volume))
+            acc += run
+            rej = [r for r in rej if r not in run]
+    acc.sort(key=lambda x: x[0])
     return acc, rej
 
 
@@ -155,10 +181,15 @@ def implied(bl: list[Block], acc: list[tuple[int, Cand]], rejected: set[int]) ->
         k = b.n - a.n - 1
         if k < 1:
             continue
-        starts = [m for m in range(i + 2, j) if m not in rejected and is_date_block(bl[m])
-                  and bl[m - 1].label in ("ARCHIVE", "NOTES", "REMARK")]
+        # a rejected candidate (a misread number: `1599.` for 1499), a date line right after the archive line, or one
+        # right under the running head of a page (`316` / `1180-1181.` / `1180? - Peter …`, the number lost)
+        starts = [m for m in range(i + 1, j) if m in rejected or (m > i + 1 and m - 1 not in rejected
+                  and is_date_block(bl[m]) and (bl[m - 1].label in ("ARCHIVE", "NOTES", "REMARK")
+                  or (bl[m - 1].label == "HEADING" and m > 1 and bl[m - 2].label == "HEADER"
+                      and bl[m - 2].page == bl[m].page)))]
         if len(starts) == k:
             out += [(m, Cand(bl[m].page, bl[m].pos, a.n + q, "", "implied", a.volume)) for q, m in enumerate(starts, 1)]
+            rejected -= set(starts)
     return sorted(out, key=lambda x: x[0])
 
 
@@ -168,14 +199,21 @@ def _join(lines: list[str]) -> str:
     return re.sub(r"\s*\n\s*", " ", t).strip()
 
 
-DASH = re.compile(r"\s+[—–-]\s+|—")
-NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4})⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
+# not inside a year range: `996—1017.`, `720 — 737.`
+DASH = re.compile(r"\s+[—–-]\s+(?!\d{3,4}[.?\s(])|(?<!\d)—(?!\s*\d{3,4}[.?\s(])|—(?!\d)(?!\s*\d{3,4}[.?\s(])")
+NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4}\??)⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
+
+
+NO_DASH = re.compile(r"^(\(?\d{3,4}\??\.?)\s+(?!(?:Jan|Febr?|März|Apr|Mai|Juni|Juli|Aug|Sept?|Oct|Okt|Nov|Dec|Dez|Um|Vor|Nach|"
+                     r"An|Im|In|Bei|Zwischen|Ende|Anfang|Mitte)\b)([A-ZÄÖÜ][a-zäöüß]+[ ,].{20,})$")
 
 
 def date_part(line: str) -> tuple[str, str]:
     """`877. März 18. Cham. — Aebtissin …` -> (`877. März 18. Cham.`, `Aebtissin …`). The dash is read as —, – or -."""
     line = NR_AS_YEAR.sub(r"\1. ", line)
     parts = DASH.split(line, maxsplit=1)
+    if len(parts) == 1 and (m := NO_DASH.match(line.strip())):     # `1093? Witbert, seine Brüder …`: the dash left out
+        return m.group(1), m.group(2)
     return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
 
 
@@ -196,6 +234,8 @@ def split_tail_archive(regest: str) -> tuple[str, str, str]:
 
 def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None], volume: str) -> dict:
     date_line, regest, archive, prints, notes, other = "", [], [], [], [], []
+    if span and len(ls0 := _lines(span[0].body)) == 1 and NR_LINE.match(ls0[0]):
+        span = span[1:]                       # the anchor itself: the number alone, whatever the model labelled it
     for b in span:
         if not date_line and not regest and is_date_block(b):
             ls = _lines(b.body)
@@ -212,10 +252,14 @@ def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None],
             notes.append(_join(b.body.split("\n")))
         elif b.label != "HEADING":
             other.append(f"[{b.label}] {b.body[:80]}")
+    date_line = NR_AS_YEAR.sub(r"\1. ", date_line)
+    date_line = re.sub(rf"^{re.escape(nr)}\.\s+(?=\(?\d{{3,4}})", "", date_line)   # `386. 830. Febr. 27.`: number and date on one line
     head, first = date_part(date_line)
-    d = dates.parse(re.sub(r"\([^)]*\)?", " ", head))
+    # Hidber puts a date he infers in brackets: `(811. Sept. 19.)`; elsewhere brackets hold the dating formula
+    bare = head[1:].rstrip(".").rstrip(")") if head.startswith("(") else head
+    d = dates.parse(re.sub(r"\([^)]*\)?", " ", bare))
     pages = [b.page for b in span]
-    reg = _join(([first] if first else []) + "\n".join(regest).split("\n"))
+    reg = re.sub(r"^[—–-]+\s*", "", _join(([first] if first else []) + "\n".join(regest).split("\n")))   # `— Aloin schenkt`: the dash on its own line
     if not archive:
         reg, a, pr = split_tail_archive(reg)
         archive, prints = [a], [pr]
@@ -233,12 +277,14 @@ def build(work: str) -> tuple[list[dict], dict]:
         bl = stream(vol)
         printed = {p: printed_page(t) for p, t in load(vol)}
         acc, rej = track(candidates(bl, vol), last)
-        acc = implied(bl, acc, {i for i, _ in rej})
+        rejset = {i for i, _ in rej}
+        acc = implied(bl, acc, rejset)          # takes the rejected candidates it uses out of rejset
+        rej = [(i, c) for i, c in rej if i in rejset]
         rejected += [c for _, c in rej]
         if acc:
             last = acc[-1][1].n
         idx = [i for i, _ in acc] + [len(bl)]
-        skip = {i for i, _ in rej}
+        skip = rejset
         for (i, c), j in zip(acc, idx[1:]):
             span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip]
             recs.append({**piece(work, f"{c.n}{c.suffix}", span, printed, vol),

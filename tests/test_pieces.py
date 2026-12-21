@@ -36,3 +36,23 @@ def test_implied_fills_a_left_out_number():
                 ("DATE", "900. Mai 2."), ("ARCHIVE", "B"), ("HEADING", "12."), ("DATE", "900. Mai 3.")])
     acc = [(0, Cand(1, 0, 10, "", "10.")), (5, Cand(1, 5, 12, "", "12."))]
     assert [c.n for _, c in implied(bl, acc, set())] == [10, 11, 12]
+
+
+def test_date_part_year_ranges_and_missing_dash():
+    assert date_part("996—1017. Febr. 27. — Erzbischof Burcard")[0] == "996—1017. Febr. 27."
+    assert date_part("720 - 737. Jul. 19. Kloster St. Gallen. — Aloin schenkt")[0] == "720 - 737. Jul. 19. Kloster St. Gallen."
+    assert date_part("1093? Witbert, seine Brüder Warnerius und A., schenken") == ("1093?", "Witbert, seine Brüder Warnerius und A., schenken")
+    assert date_part("1041. Mai 1. Speier.")[1] == ""
+
+
+def test_candidates_number_in_running_head_and_as_date():
+    bl = _page([("HEADER", "114\n859.\n576."), ("TEXT", "859. Apr. 4. Kirchen. — Toto"), ("ARCHIVE", "Bremen"),
+                ("DATE", "1160."), ("TEXT", "995. Oct. 13. — Otto"), ("HEADING", "438"), ("DATE", "838. Nov. 21.")])
+    assert [c.n for _, c in candidates(bl, "V")] == [576, 1160, 438]
+
+
+def test_misread_anchor_before_its_run():
+    from smr.pieces import Cand
+    cs = [(i, Cand(1, i, n, "", str(n))) for i, n in enumerate([1319, 1320, 1324, 1322, 1323, 1325])]
+    acc, rej = track(cs, 1318)
+    assert [c.n for _, c in acc] == [1319, 1320, 1321, 1322, 1323, 1325] and not rej
