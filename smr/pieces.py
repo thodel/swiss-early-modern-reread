@@ -23,6 +23,7 @@ Fields per piece (out/pieces/<work>.jsonl):
   regest   the rest of the DATE line and the TEXT blocks, joined, line-end hyphens removed
   archive  the part of the ARCHIVE blocks before ` — ` (where the document is kept); `prints` the part after it
   notes    NOTES/REMARK blocks
+  concordance   Hidber only: numbers in Wartmann and Neugart after the table in vol. II (smr.concordance)
 
   python -m smr.pieces build --work hidber      # writes out/pieces/hidber.jsonl and prints the checks
 """
@@ -37,7 +38,7 @@ import sqlite3
 from pathlib import Path
 from typing import NamedTuple
 
-from . import config, dates, pagemap
+from . import concordance, config, dates, pagemap
 from .ocr import inventory
 
 BLOCK = re.compile(r"^\[([A-Z]+)\]\s*$", re.MULTILINE)
@@ -353,6 +354,9 @@ def build(work: str) -> tuple[list[dict], dict]:
                          "via": "implied" if c.raw == "implied" else "heading"})
     fix = hand(work)
     recs = [apply_hand(r, fix[r["nr"]]) if r["nr"] in fix else r for r in recs]
+    if work == "hidber":
+        table = concordance.by_nr(concordance.load())
+        recs = [{**r, "concordance": c} if (c := concordance.numbers(table.get(r["nr"]))) else r for r in recs]
     nums = [int(re.match(r"\d+", r["nr"]).group()) for r in recs]
     missing = [n for a, b in itertools.pairwise(nums) for n in range(a + 1, b)]
     checks = {"pieces": len(recs), "first": nums[0] if nums else None, "last": nums[-1] if nums else None,
