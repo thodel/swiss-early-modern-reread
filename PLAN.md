@@ -192,10 +192,11 @@ Daraus folgt:
 **P4-Entwurf Hidber (21.12.2026, `smr/pieces.py`, `python -m smr.pieces build --work hidber`):** Stücke nach dem
 Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zählung fortsetzen müssen; Datumsparser aus
 `frb_print.dates` kopiert, Monatskürzel ergänzt). Ergebnis `out/pieces/hidber.jsonl`:
-- **alle 2 814 Stücke** (Nr. 1–2814 über beide Bände, Hidber endet 1200), keine Nummer fehlt; 3 Nummern erschlossen
+- **alle 2 874 Stücke** (Nr. 1–2814 über beide Bände, Hidber endet 1200, dazu die Nachträge 2815–2874, siehe unten),
+  keine Nummer fehlt; 3 Nummern erschlossen
   (2248, im Druck «2448.»; 1499, gelesen «1599.»; 2454, oben auf der Seite nicht gelesen), 59 Kandidaten verworfen
   (Kolumnentitel-Jahre).
-- Datum und Regest bei allen 2 814 gelesen; Archiv und Drucke abgetrennt bei allen bis auf 42 (dort hängen die
+- Datum und Regest bei allen 2 874 gelesen; Archiv und Drucke abgetrennt bei allen bis auf 44 (dort hängen die
   Drucknachweise ohne Trennstrich am Regest, meist lange Literaturlisten). Kein Stück springt mehr im Jahr zurück.
   7 Stücke laufen über vier bis sechs Seiten; geprüft: echte lange Stücke (Papst- und Kaiserprivilegien), keine
   übergangene Nummer.
@@ -214,19 +215,23 @@ Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zäh
   Lesefehler der OCR («Gundbirce», «weiteren» für «weitern») bleiben.
 - **Abgleich mit der Konkordanztabelle in Hidber II** (S. LXXV–LXXXIV, 26.12.2026): `config/hidber_konkordanz.tsv`
   (960 Zeilen, Hidber = Wartmann = Neugart, alle zehn Seiten am Bild geprüft), `python -m smr.concordance` schreibt
-  `out/hidber_konkordanz.md`; die Nummern stehen in den Stücken als Feld `concordance` (938 Stücke).
-  - Wartmann: 777 Stücke zitieren ihn und haben eine Nummer in der Tabelle; 59 erhalten die Nummer nur durch die
+  `out/hidber_konkordanz.md`; die Nummern stehen in den Stücken als Feld `concordance` (953 Stücke).
+  - Wartmann: 787 Stücke zitieren ihn und haben eine Nummer in der Tabelle; 61 erhalten die Nummer nur durch die
     Tabelle (Bd. 2 und 3 waren beim Druck des Registers noch nicht da); 3 zitieren ihn ohne Nummer in der Tabelle
-    (587, 742, 843). Neugart: 712, 17 und 15.
+    (587, 742, 843). Neugart: 723, 17 und 15.
   - Die Seitenangaben der Stücke steigen mit den Nummern der Tabelle; von den 22 gemeldeten Ausreissern sind 20 am
     Bild angesehen (nicht 951 und 959, die nur neben falschen Seiten stehen): alle richtig gelesen; wo die Seite nicht
     passt, steht sie so in Hidber («Neugart 1, 390» bei 580 zwischen S. 308 und 310).
   - Druckfehler der Tabelle (Spalte `note`, Nummern bleiben wie gedruckt): «233» für 333; Wartmann bei 831 und 901,
     Neugart bei 582 und 1025 doppelt vergeben. 293/454 und 352/514 sind je dieselbe Urkunde unter zwei Daten.
-- **Lücke gefunden:** Die Nachträge in Bd. II (Seiten 722–749) enthalten 60 weitere Stücke, Nr. 2815–2874 («2815 oder
-  Nr. 2a»). Sie sind in `config/page_map.tsv` als Register geführt und darum noch nicht in `hidber.jsonl`; Hidber
-  hat also 2 874 Nummern, nicht 2 814. 17 davon stehen in der Tabelle.
-- Offen: die Nachträge 2815–2874 zerlegen; die 42 Stücke mit Drucknachweisen im Regest; Personen und Orte (wie FRB,
+- **Nachträge in Bd. II** (Seiten 722–748, 26.12.2026): 60 Stücke, Nr. 2815–2874, 708–1223. Sie waren über den Titel
+  («… Urkundenregisters») als Register eingestuft; `smr.pagemap` nimmt sie jetzt aus. Gedruckt sind zwei Nummern
+  («2816 oder 7a»); `nr` ist die laufende, `place_nr` der Platz in der Hauptreihe. Vier Seiten am Bild geprüft (483, 493,
+  495, 505). Rest: bei 2870 steht der Ort des Archivs («Münster (im Kt.») noch im Regest, die OCR teilt dort falsch.
+- Dabei auch im Hauptteil berichtigt: Archivzeilen mit «-», «—.» oder Strich am Anfang oder Ende (vorher stand der Druck
+  im Feld `archive`), Datierungsformeln über einen Blockwechsel, Striche in Klammern, Tagesspannen («März 9. — Juni 1.»),
+  doppelt gelesene Jahre («781. 781. Mai 13.»).
+- Offen: die 44 Stücke mit Drucknachweisen im Regest; Personen und Orte (wie FRB,
   sobald dort abgenommen).
 
 **Aufwand nach den FRB-Werten** (80–270 Seiten je Stunde mit 2 Arbeitern, rund 1 100 Ausgabetokens je Seite):

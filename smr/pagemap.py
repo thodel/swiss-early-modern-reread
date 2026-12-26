@@ -31,7 +31,13 @@ ROLES = [  # first match wins
 ]
 
 
+# supplements that hold pieces, although the title names a register: Hidber II, Nr. 2815–2874
+PIECES = re.compile(r"(?i)^\W*nachträge zum .*urkundenregister")
+
+
 def role_of(label: str) -> str | None:
+    if PIECES.search(label):
+        return None
     for role, rx in ROLES:
         if rx.search(label):
             return role

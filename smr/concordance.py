@@ -22,7 +22,6 @@ from pathlib import Path
 TABLE = Path(__file__).resolve().parent.parent / "config" / "hidber_konkordanz.tsv"
 PIECES = Path("out/pieces/hidber.jsonl")
 REPORT = Path("out/hidber_konkordanz.md")
-LAST = 2814                                 # smr.pieces ends here; the table also covers the Nachträge 2815 ff.
 
 # the citations as printed and as misread («Neng.», «Nengart», «Neu- gart», «St, Gallen»)
 NEUGART = re.compile(r"\bNe[un]- ?g(?:art)?\b|\bNe[un]g(?:art)?\b")

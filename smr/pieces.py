@@ -19,6 +19,7 @@ out; register and front pages (config/page_map.tsv) are not read.
 
 Fields per piece (out/pieces/<work>.jsonl):
   id (`hidber-726`), nr, volume, page_from/to (canvas), printed_from/to
+  place_nr   Hidber's Nachträge (2815 ff.): the place in the main series, `2816 oder 7a` -> `7a`
   date     smr.dates.parse of the date part of the DATE line (before ` — `, without brackets), plus `place`
   regest   the rest of the DATE line and the TEXT blocks, joined, line-end hyphens removed
   archive  the part of the ARCHIVE blocks before ` — ` (where the document is kept); `prints` the part after it
@@ -30,6 +31,7 @@ Fields per piece (out/pieces/<work>.jsonl):
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import itertools
 import json
@@ -79,6 +81,18 @@ def printed_page(text: str) -> int | None:
     return None
 
 
+def steady(printed: dict[int, int | None], reach: int = 3) -> dict[int, int | None]:
+    """The printed page runs with the canvas: where a number read does not fit the pages around it (`184` shining
+    through for 483) or is missing, the number the neighbours agree on is taken."""
+    out = {}
+    for p, n in printed.items():
+        off = collections.Counter(printed[q] - q for q in range(p - reach, p + reach + 1)
+                                  if q != p and printed.get(q) is not None)
+        best = off.most_common(1)
+        out[p] = p + best[0][0] if best and best[0][1] >= 3 and n != p + best[0][0] else n
+    return out
+
+
 def load(volume: str) -> list[tuple[int, str]]:
     roles = pagemap.load()
     con = sqlite3.connect(f"file:{config.DB_PATH}?mode=ro", uri=True, timeout=30)
@@ -90,8 +104,18 @@ def load(volume: str) -> list[tuple[int, str]]:
     return [(p, t) for p, t in rows if t and roles.get((volume, p)) not in ("register", "front", "title", "contents")]
 
 
+# Hidber's Nachträge carry two numbers, `Nr. 2815 oder Nr. 2^a.`: the running one, and the place in the main series
+# (the raised a is also read as `*`). The first of them has `Jahr 708.` above it.
+NR_DOUBLE = re.compile(r"^(?:Jahr \d+\.\s*\n)?(?:Nr\. ?)?(\d{4}) oder (?:Nr\. ?)?(\d{1,4}) ?(?:\^?\{?([a-c])\}?|\*)\.?[ \t]*$", re.MULTILINE)
+
+
 def stream(volume: str) -> list[Block]:
-    return [Block(p, i, lab, body) for p, t in load(volume) for i, (lab, body) in enumerate(blocks(t))]
+    return [Block(p, i, lab, NR_DOUBLE.sub(r"\1.", body)) for p, t in load(volume) for i, (lab, body) in enumerate(blocks(t))]
+
+
+def places(volume: str) -> dict[str, str]:
+    """Running number -> place in the main series (`2816` -> `7a`) of the Nachträge."""
+    return {m[1]: m[2] + (m[3] or "a") for _, t in load(volume) for m in NR_DOUBLE.finditer(t)}
 
 
 def _lines(body: str) -> list[str]:
@@ -206,14 +230,39 @@ DASH = re.compile(r"\s+[—–-]\s+(?!\d{3,4}[.?\s(])|(?<!\d)—(?!\s*\d{3,4}[.?
 NR_AS_YEAR = re.compile(r"^⟦nr:(\d{3,4}(?:[-–—]\d{3,4})?\??)⟧\s*")   # prompt smr-v1 asks for `⟦nr:…⟧` first in a date line; Hidber's is the year
 
 
-NO_DASH = re.compile(r"^(\(?\d{3,4}\??\.?)\s+(?!(?:Jan|Febr?|März|Apr|Mai|Juni|Juli|Aug|Sept?|Oct|Okt|Nov|Dec|Dez|Um|Vor|Nach|"
+def year_tag(line: str) -> str:
+    """`⟦nr:726⟧ Apr. 2.` -> `726. Apr. 2.`; the year is not doubled when the line has it too (`⟦nr:1193⟧ 1193. An …`)."""
+    if m := NR_AS_YEAR.match(line):
+        rest = line[m.end():]
+        if re.match(re.escape(m[1]) + r"(?!\d)", rest):
+            line = rest
+        else:                                   # `⟦nr:924⟧-931.`, `⟦nr:817⟧? — …`: the year goes on after the tag
+            line = m[1] + ("" if re.match(r"\s?[-–—]\s?(?:\d|⟦)|[?.]", rest) else ". ") + rest
+    return re.sub(r"⟦nr:(\d{3,4}\??)⟧\.?(?=(.?))", lambda k: k[1] + ("." if k[2] in ("", " ") else ""), line)
+
+
+NO_DASH = re.compile(r"^(\(?\d{3,4}\??\.?)\s+(?!(?:Jan(?:uar)?|Jänner|Febr?(?:uar)?|März|Apr(?:il)?|Mai|Juni|Juli|Aug(?:ust)?|"
+                     r"Sept?(?:ember)?|O[ck]t(?:ober)?|Nov(?:ember)?|De[cz](?:ember)?|Um|Vor|Nach|"
                      r"An|Im|In|Bei|Zwischen|Ende|Anfang|Mitte)\b)([A-ZÄÖÜ][a-zäöüß]+[ ,].{20,})$")
+
+
+DAY = re.compile(r"(?:Jan|Jän|Febr?|März|Apr|Mai|Jun|Jul|Aug|Sept?|O[ck]t|Nov|De[cz])[a-zä]*\.? ?\d{1,2}\b")
+
+
+def first_dash(line: str) -> tuple[int, int] | None:
+    """The first dash outside brackets (`887. (Febr. — Mai 30.) … — Kaiser Karl`), else the first one at all."""
+    cuts = [m for m in DASH.finditer(line) if not DAY.match(line[m.end():])]       # `März 9. — Juni 1.` is a range
+    for m in cuts:
+        if m.start() < 600 and line.count("(", 0, m.start()) <= line.count(")", 0, m.start()):
+            return m.span()
+    return cuts[0].span() if cuts else None
 
 
 def date_part(line: str) -> tuple[str, str]:
     """`877. März 18. Cham. — Aebtissin …` -> (`877. März 18. Cham.`, `Aebtissin …`). The dash is read as —, – or -."""
-    line = NR_AS_YEAR.sub(r"\1. ", line)
-    parts = DASH.split(line, maxsplit=1)
+    line = year_tag(line)
+    cut = first_dash(line)
+    parts = [line] if cut is None else [line[:cut[0]], line[cut[1]:]]
     if len(parts) == 1 and (m := NO_DASH.match(line.strip())):     # `1093? Witbert, seine Brüder …`: the dash left out
         return m.group(1), m.group(2)
     return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
@@ -267,6 +316,19 @@ def split_tail_archive(regest: str) -> tuple[str, str, str]:
     return regest[:start].strip(), (regest[start:m.start()] + m.group(1)).strip(), m.group(2).strip()
 
 
+ARCHIVE_DASH = re.compile(r"(?:^|\s+|(?<=[.)?]))[—–](?:[.,]\s*|\s+|$)|(?:^|\s+)-(?:[.,]\s*|\s+|$)")
+
+
+def split_archive(line: str) -> tuple[str, str]:
+    """(archive, prints): the dash is read as —, – or -; it stands first when Hidber names no archive (`—. Cod. Tradd.
+    239.`) and last when the document is not printed (`Lausanne, Staatsarch. —`)."""
+    line = line.strip()
+    for m in ARCHIVE_DASH.finditer(line):
+        if line.count("(", 0, m.start()) <= line.count(")", 0, m.start()):
+            return line[:m.start()].strip(), line[m.end():].strip()
+    return line, ""
+
+
 def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None], volume: str) -> dict:
     date_line, regest, archive, prints, notes, other = "", [], [], [], [], []
     if span and len(ls0 := _lines(span[0].body)) == 1 and NR_LINE.match(ls0[0]):
@@ -280,14 +342,20 @@ def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None],
         elif b.label in ("TEXT", "DATE"):
             regest.append(b.body)
         elif b.label == "ARCHIVE":
-            a, _, p = b.body.replace("\n", " ").partition(" — ")
-            archive.append(a.strip())
-            prints.append(p.strip())
+            a, p = split_archive(b.body.replace("\n", " "))
+            archive.append(a)
+            prints.append(p)
         elif b.label in ("NOTES", "REMARK"):
             notes.append(_join(b.body.split("\n")))
         elif b.label != "HEADING":
             other.append(f"[{b.label}] {b.body[:80]}")
-    date_line = NR_AS_YEAR.sub(r"\1. ", date_line)
+    date_line = re.sub(r"(\s[—–-])\s[—–-](?=\s)", r"\1", year_tag(date_line))       # `März 9. - - Dec. 31.`
+    if regest and (date_line.count("(") > date_line.count(")") or DAY.match(regest[0].lstrip("—–- "))):
+        # the dating formula runs on into the next block: `949. An einem Montage. (… rege` / `Ottonis …). Gossau. — Engilhart`
+        full = _join([date_line, *regest[0].split("\n")])
+        cut = first_dash(full)
+        if cut and cut[0] > len(date_line) and full.count("(", 0, cut[0]) <= full.count(")", 0, cut[0]):
+            date_line, regest = full, regest[1:]
     date_line = re.sub(rf"^{re.escape(nr)}\.\s+(?=\(?\d{{3,4}})", "", date_line)   # `386. 830. Febr. 27.`: number and date on one line
     head, first = date_part(date_line)
     if not first and not regest and len(head) > 60:
@@ -338,7 +406,7 @@ def build(work: str) -> tuple[list[dict], dict]:
     recs, rejected, last = [], [], 0
     for vol in vols:
         bl = stream(vol)
-        printed = {p: printed_page(t) for p, t in load(vol)}
+        printed = steady({p: printed_page(t) for p, t in load(vol)})
         acc, rej = track(candidates(bl, vol), last)
         rejset = {i for i, _ in rej}
         acc = implied(bl, acc, rejset)          # takes the rejected candidates it uses out of rejset
@@ -352,6 +420,8 @@ def build(work: str) -> tuple[list[dict], dict]:
             span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip]
             recs.append({**piece(work, f"{c.n}{c.suffix}", span, printed, vol),
                          "via": "implied" if c.raw == "implied" else "heading"})
+        alt = places(vol)
+        recs = [{**r, "place_nr": alt[r["nr"]]} if r["volume"] == vol and r["nr"] in alt else r for r in recs]
     fix = hand(work)
     recs = [apply_hand(r, fix[r["nr"]]) if r["nr"] in fix else r for r in recs]
     if work == "hidber":

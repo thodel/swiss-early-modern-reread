@@ -13,6 +13,8 @@ def test_role_of():
     assert role_of("Register") == "register" and role_of("Orts- und Personenregister.") == "register"
     assert role_of("Inhaltsverzeichnis") == "contents" and role_of("Table of Contents") == "contents"
     assert role_of("Vorwort des Bearbeiters.") == "front" and role_of("[Avant-propos]") == "front"
+    assert role_of("Nachträge zum ersten und zweiten Bande des schweizerischen Urkundenregisters.") is None
+    assert role_of("Nachträge und Berichtigungen") == "front"
     assert role_of("1521.") is None and role_of("Erster Theil, von Anno M bis A. MCCCCXV.") is None
 
 
