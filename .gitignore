@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 *.egg-info/
-data/
-out/
+/data/
+/out/
 .env
 scripts/env_tei.sh
