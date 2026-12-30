@@ -41,7 +41,7 @@ def ask(img: bytes, system: str, effort: str, model: str = MODEL):
         r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort, "--tools", "", "--strict-mcp-config",
                             "--disable-slash-commands", "--setting-sources", "", "--no-session-persistence", "--system-prompt", system,
                             "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"],
-                           input=json.dumps(msg) + "\n", capture_output=True, text=True, cwd=tmp, timeout=900)
+                           input=json.dumps(msg) + "\n", capture_output=True, text=True, cwd=tmp, timeout=900, check=False)
     d = next((x for x in map(json.loads, filter(None, r.stdout.splitlines())) if x.get("type") == "result"), None)
     if not d or d.get("is_error") or model not in d.get("modelUsage", {}):
         raise RuntimeError(f"{list((d or {}).get('modelUsage', {}))} {str((d or {}).get('result') or r.stderr)[:300]}")
