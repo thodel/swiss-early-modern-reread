@@ -189,6 +189,11 @@ Daraus folgt:
 - Der Vollauf nimmt Variante und Prompt je Werk aus `RUN_SETTINGS` (P1-Entscheid: Tschudi `c1600` + `smr-v2`,
   sonst `w1600` + `smr-v1`).
 
+**Hidber und Justinger neu gelesen (30.12.2026):** alle 2117 Seiten mit Claude Sonnet 5.6 (`scripts/read_claude.py`, `prompts/hidber_v1.md`,
+`prompts/chronik_v1.md`), übernommen mit `python -m smr.adopt`; die qwen-Lesung bleibt in der Tabelle `replaced`. `scripts/compare_readings.py`: Hidber
+2 % der Wörter anders, keine Lücken im Text; Justinger 2,7 %, die alte Lesung liess an 37 Stellen 1169 Wörter aus. Danach `smr.pieces build` (2874 Stücke, keines
+ohne Archivnachweis oder Drucke, vorher 44) und in qsg_print `scripts/smr_db.py`: Website unter `docs/v/HIDBER_1`, `HIDBER_2`, `JUSTINGER`. Der Entwurf unten beschreibt den Stand davor.
+
 **P4-Entwurf Hidber (21.12.2026, `smr/pieces.py`, `python -m smr.pieces build --work hidber`):** Stücke nach dem
 Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zählung fortsetzen müssen; Datumsparser aus
 `frb_print.dates` kopiert, Monatskürzel ergänzt). Ergebnis `out/pieces/hidber.jsonl`:

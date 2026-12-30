@@ -24,6 +24,7 @@ Fields per piece (out/pieces/<work>.jsonl):
   regest   the rest of the DATE line and the TEXT blocks, joined, line-end hyphens removed
   archive  the part of the ARCHIVE blocks before ` — ` (where the document is kept); `prints` the part after it
   notes    NOTES/REMARK blocks
+  at       [canvas, block of the page] where the piece begins (qsg_print/scripts/smr_db.py cuts there, too)
   concordance   Hidber only: numbers in Wartmann and Neugart after the table in vol. II (smr.concordance)
 
   python -m smr.pieces build --work hidber      # writes out/pieces/hidber.jsonl and prints the checks
@@ -47,6 +48,7 @@ BLOCK = re.compile(r"^\[([A-Z]+)\]\s*$", re.MULTILINE)
 NR_FIRST = re.compile(r"^(\d{1,4})([a-z]?)\.(?:\s|$)")
 NR_LINE = re.compile(r"^(\d{1,4})([a-z]?)[.:,]?$")        # the number alone on its line; the period is often lost
 YEAR_START = re.compile(r"^\(?(?:(?:Um|Vor|Nach|Zwischen|C\.|Ca\.)\s+)?\d{3,4}\b", re.IGNORECASE)   # also `(811. Sept. 19.)`
+YEARS = re.compile(r"\(?\d{3,4}\??\.?(?:\s*[—–-]\s*\d{2,4}\??\.?)?\)?")
 WINDOW = 5
 RESTART = 3         # this many rejected candidates in a row that count up by one re-anchor the numbering
 OUT = Path("out/pieces")
@@ -106,7 +108,7 @@ def load(volume: str) -> list[tuple[int, str]]:
 
 # Hidber's Nachträge carry two numbers, `Nr. 2815 oder Nr. 2^a.`: the running one, and the place in the main series
 # (the raised a is also read as `*`). The first of them has `Jahr 708.` above it.
-NR_DOUBLE = re.compile(r"^(?:Jahr \d+\.\s*\n)?(?:Nr\. ?)?(\d{4}) oder (?:Nr\. ?)?(\d{1,4}) ?(?:\^?\{?([a-c])\}?|\*)\.?[ \t]*$", re.MULTILINE)
+NR_DOUBLE = re.compile(r"^(?:Jahr \d+\.\s*\n)?(?:[·•] ?)?(?:Nr\. ?)?(\d{4}) oder (?:Nr\. ?)?(\d{1,4}) ?(?:\^?\{?([a-c])\}?|\*)\.?[ \t]*$", re.MULTILINE)
 
 
 def stream(volume: str) -> list[Block]:
@@ -217,6 +219,13 @@ def implied(bl: list[Block], acc: list[tuple[int, Cand]], rejected: set[int]) ->
             out += [(m, Cand(bl[m].page, bl[m].pos, a.n + q, "", "implied", a.volume)) for q, m in enumerate(starts, 1)]
             rejected -= set(starts)
     return sorted(out, key=lambda x: x[0])
+
+
+def running_year(bl: list[Block], k: int) -> bool:
+    """`745 — 748.` right under the running head, read as a heading of its own."""
+    b = bl[k]
+    return (b.label == "HEADING" and k > 0 and bl[k - 1].label == "HEADER" and bl[k - 1].page == b.page
+            and all(YEARS.fullmatch(x) for x in _lines(b.body)))
 
 
 def _join(lines: list[str]) -> str:
@@ -362,6 +371,8 @@ def piece(work: str, nr: str, span: list[Block], printed: dict[int, int | None],
         head, first = split_run_on(head)
     # Hidber puts a date he infers in brackets: `(811. Sept. 19.)`; elsewhere brackets hold the dating formula
     bare = head[1:].rstrip(".").rstrip(")") if head.startswith("(") else head
+    while (flat := re.sub(r"\([^()]*\)", " ", bare)) != bare:                       # innermost first: `(Die martis (!) qui est …)`
+        bare = flat
     d = dates.parse(re.sub(r"\([^)]*\)?", " ", bare))
     pages = [b.page for b in span]
     reg = re.sub(r"^[—–-]+\s*", "", _join(([first] if first else []) + "\n".join(regest).split("\n")))   # `— Aloin schenkt`: the dash on its own line
@@ -417,9 +428,9 @@ def build(work: str) -> tuple[list[dict], dict]:
         idx = [i for i, _ in acc] + [len(bl)]
         skip = rejset
         for (i, c), j in zip(acc, idx[1:]):
-            span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip]
+            span = [b for k, b in enumerate(bl[i:j], start=i) if b.label != "HEADER" and k not in skip and not (k > i and running_year(bl, k))]
             recs.append({**piece(work, f"{c.n}{c.suffix}", span, printed, vol),
-                         "via": "implied" if c.raw == "implied" else "heading"})
+                         "via": "implied" if c.raw == "implied" else "heading", "at": [c.page, c.pos]})
         alt = places(vol)
         recs = [{**r, "place_nr": alt[r["nr"]]} if r["volume"] == vol and r["nr"] in alt else r for r in recs]
     fix = hand(work)
