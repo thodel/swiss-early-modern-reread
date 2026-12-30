@@ -1,0 +1,33 @@
+/* Lesebuch (Oechsli 1918): on top of the style of the site */
+.lesebuch article { max-width: 44rem; }
+.lesebuch h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0; text-wrap: balance; overflow-wrap: anywhere; }
+.lesebuch h1 sup, .lesebuch h2 sup { font-size: .5em; }
+.lesebuch .when { font: 600 1.1rem var(--font-nav); margin: 0 0 .5rem; }
+.lesebuch .source { color: var(--muted); font-size: 15.5px; border-left: 4px solid var(--border); padding-left: 12px; margin: 14px 0; }
+.lesebuch .source p { margin: 0; }
+.lesebuch a.orig { display: inline-block; margin: 4px 8px 0 0; font: 600 .95rem var(--font-nav); }
+.lesebuch a.orig::before { content: "Zum Wortlaut: "; font-weight: 400; }
+.lesebuch .intro { background: var(--panel); border: 1px solid var(--border); padding: 2px 16px; font-size: 15.5px; margin: 14px 0; }
+.lesebuch .text p { margin: 0 0 .8rem; overflow-wrap: anywhere; hyphens: auto; }
+.lesebuch .text p.art { font-weight: 600; text-align: center; margin: 1.2rem 0 .4rem; }
+.lesebuch .verse { margin: 0 0 1rem 1.5rem; padding-left: 1.2rem; text-indent: -1.2rem; }
+.lesebuch h2.sub { font-size: 1.25rem; margin: 1.8rem 0 .5rem; text-wrap: balance; }
+.lesebuch .brk { margin: 0; }
+.lesebuch em.sp { font-style: normal; letter-spacing: .07em; }
+.lesebuch .notes { border-top: 1px solid var(--border); margin-top: 1.5rem; font-size: 15px; }
+.lesebuch .notes h2 { font: 600 1rem var(--font-nav); color: var(--muted); }
+.lesebuch li:target { background: var(--hl); }
+.form { display: inline-block; font: 600 .8rem var(--font-nav); padding: 1px 8px; border-radius: 3px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); white-space: nowrap; }
+.form.ue { border-left: 5px solid #4a7ab5; } .form.mod { border-left: 5px solid #c08a2d; } .form.alt { border-left: 5px solid #8a3b3b; }
+.form.zeit { border-left: 5px solid #5a8f5a; } .form.zwei { border-left: 5px solid #7a5ea8; }
+.lesebuch ul.legend { display: block; } .lesebuch ul.legend li { margin: 4px 0; }
+.lb th.no, .lb td.no { width: 3.4rem !important; } .lb .dt { width: 13rem !important; } .lb .fo { width: 13.5rem; }
+.lb mark { background: #f3df9c; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .lb thead { display: none; } .lb tr { display: block; border-top: 1px solid var(--border); padding: 6px 4px; }
+  .lb td { display: inline; border: 0 !important; padding: 0 6px 0 0 !important; width: auto !important; } .lb td.dt, .lb td.fo { display: block; }
+  .lesebuch .verse { margin-left: 0; }
+}
+.lesebuch .hero { margin: 0; padding: 0 0 4px; min-height: 0; }
+.lb .rg:empty { display: none; }

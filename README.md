@@ -16,12 +16,21 @@ the first wave is being read. The first work is online:
   TEI. The pages were read with Claude Sonnet 5.6. Splitting, registers, links, TEI and the website were built with the
   pipeline of `qsg_print` (`QSG_EDITION=reread`), not with the `smr` package below. Machine-read, not corrected throughout.
 
+Next to the editions there is a reader, kept apart from them:
+
+- **W. Oechsli, *Quellenbuch zur Schweizergeschichte. Kleine Ausgabe*** (2nd ed., Zürich 1918,
+  [archive.org](https://archive.org/details/quellenbuchzursc00oech)): a school book with 241 sources, mostly translated or
+  modernised. Every piece says which of the two it is, and 40 link to the wording in the Eidgenössische Abschiede or the
+  Quellen zur Schweizer Geschichte. `python -m smr.lesebuch` builds `docs/lesebuch/` and adds the reader to the overview, the
+  rights page and the sitemap. Run it again after every build of the site with `qsg_print.site`.
+
 | Module | What it does |
 |---|---|
 | `iiif` | manifests and page images from e-rara, MDZ and archive.org (IIIF Presentation 2 and 3), cached |
 | `inventory` | builds `config/inventory.tsv` (pages, image size) from `config/sources.tsv` |
 | `ocr` | page OCR into SQLite with one prompt per profile (urkunden, regesten, chronik, akten); `sample`, `trial`, `run` |
 | `loops` | detects loops and dot rows in the readings (taken from ssrq_print) |
+| `lesebuch` | the reader: Oechsli 1918 from `texts/` and `config/lesebuch_*.tsv` to HTML and TEI |
 
 Code: MIT. The website covers only public-domain volumes; the processed texts (structure, markup, links, TEI) are
 released under CC BY 4.0. Tables under `config/` are CC0. The scans are not

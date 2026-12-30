@@ -1,0 +1,13 @@
+image	read	print	why
+401	nit syreten	nit fyreten	Lesefehler ſ/f, am Bild geprüft
+315	vortreffliche	vortrefffiche	Druckfehler, den die Lesung stillschweigend berichtigt hat
+460	Äusserung dieses	Ausserung dieses	Druckfehler, den die Lesung stillschweigend berichtigt hat
+203	^{23} weiht	^{33} weiht	Note im Druck falsch gezählt
+203	^{24} den h.	^{34} den h.	Note im Druck falsch gezählt
+457	^{2} Verschreibung	^{1} Verschreibung	Note im Druck falsch gezählt
+278	[NOTES]\n2 Der	[NOTES]\n^{2} Der	Notenzeichen
+605	[NOTES]\n* 	[NOTES]\n^{*} 	Notenzeichen
+583	^{150}/1000	150/1000	Bruch
+583	^{100}/1000	100/1000	Bruch
+583	^{50}/1000	50/1000	Bruch
+624	141/2 Stände	14 1/2 Stände	Bruch, am Bild geprüft
