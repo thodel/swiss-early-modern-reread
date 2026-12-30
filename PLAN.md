@@ -58,7 +58,7 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 
 ## 2. Architektur
 
-**Ein Repo** ([`thodel/swiss-early-modern-reread`](https://github.com/thodel/swiss-early-modern-reread), privat; lokaler Ordner `~/Repos/swiss-materials-reread`) für Code, Konfiguration und Website (Pages aus `/docs`), wie beim FRB.
+**Ein Repo** ([`thodel/swiss-early-modern-reread`](https://github.com/thodel/swiss-early-modern-reread), öffentlich seit 30.12.2026; lokaler Ordner `~/Repos/swiss-materials-reread`) für Code, Konfiguration und Website (Pages aus `/docs`), wie beim FRB.
 `smr` ist das Paket; es ist von `frb_print` abgeleitet, aber auf viele Werke ausgelegt:
 
 | Stufe | Modul | Herkunft | Stand |
@@ -71,7 +71,7 @@ Alle Manifeste sind geholt und geprüft; ein Band (REC 3, archive.org) liefert F
 | 5 Register | `indices` | frb_print §3a; Seite → Stück | offen |
 | 6 Verknüpfung | `places`, `persons` | frb_print (Wikidata/HLS), SSRQ-Personen | offen |
 | 7 Verweise | im Verweisnetz | `vernetzte-vormoderne`: neue Edition `smr`, Werke in `werke.tsv` zielen auf Stücke statt auf PDFs | offen |
-| 8 Site | `site` | frb_print/ssrq_print_pages (vs-base.css) | offen |
+| 8 Site | `site` | frb_print/ssrq_print_pages (vs-base.css) | Steck/Tobler seit 30.12.2026 in `docs/`, gebaut mit `qsg_print` (`QSG_EDITION=reread python -m qsg_print.site`), auch Stufen 2–6; für die übrigen Werke offen |
 
 **Kennungen:**
 - Stück: `<werk>-<band>-<nr>`, z. B. `hidber-1-1234`, `mohrreg-1-einsiedeln-56`. Bei Werken mit durchlaufender
