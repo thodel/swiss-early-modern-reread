@@ -8,13 +8,18 @@ from free IIIF scans (e-rara, MDZ, archive.org) with qwen3.8-27b on GPUStack, th
 shown on one website with a shared register. The code is derived from
 [fontes-rerum-bernensium-print](https://github.com/thodel/fontes-rerum-bernensium-print).
 
-Plan, selection and phases: [PLAN.md](PLAN.md). Status 30.12.2026: 24 works, 68 volumes and 42,948 pages are inventoried;
-the first wave is being read. The first work is online:
+Plan, selection and phases: [PLAN.md](PLAN.md). Status 31.12.2026: 24 works, 68 volumes and 42,948 pages are inventoried;
+the first wave is being read. Online are:
 
 - **R. Steck, G. Tobler, *Aktensammlung zur Geschichte der Berner-Reformation 1521–1532*** (Bern 1918–1923,
   [e-rara](https://doi.org/10.3931/e-rara-62212)): 3,283 pieces with text, printed pages, the three printed registers, full-text search and
   TEI. The pages were read with Claude Sonnet 5.6. Splitting, registers, links, TEI and the website were built with the
   pipeline of `qsg_print` (`QSG_EDITION=reread`), not with the `smr` package below. Machine-read, not corrected throughout.
+- **B. Hidber, *Schweizerisches Urkundenregister*** (2 vols., Bern 1863–1877): the register of charters and the *Diplomata helvetica varia*.
+- **Conrad Justinger, *Berner-Chronik***, ed. G. Studer (Bern 1871).
+- **Valerius Anshelm, *Berner-Chronik***, ed. E. Blösch (6 vols., Bern 1884–1901): 2,196 chapters under the years of the print, notes and the
+  register. Read with Claude Opus 5.6, the other works with Claude Sonnet 5.6. The glossary (vol. 6, p. 335–374) is left out, because the year of
+  death of one of its two authors is not known. See [ANSHELM.md](ANSHELM.md).
 
 Next to the editions there is a reader, kept apart from them:
 

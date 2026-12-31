@@ -194,6 +194,8 @@ Daraus folgt:
 2 % der Wörter anders, keine Lücken im Text; Justinger 2,7 %, die alte Lesung liess an 37 Stellen 1169 Wörter aus. Danach `smr.pieces build` (2874 Stücke, keines
 ohne Archivnachweis oder Drucke, vorher 44) und in qsg_print `scripts/smr_db.py`: Website unter `docs/v/HIDBER_1`, `HIDBER_2`, `JUSTINGER`. Der Entwurf unten beschreibt den Stand davor.
 
+**Anshelm (31.12.2026):** alle sechs Bände mit Claude Opus 5.6 gelesen und in Kapitel und Jahre geteilt, `docs/v/ANSHELM_1` bis `ANSHELM_6`; Zahlen und offene Punkte in `ANSHELM.md`.
+
 **P4-Entwurf Hidber (21.12.2026, `smr/pieces.py`, `python -m smr.pieces build --work hidber`):** Stücke nach dem
 Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zählung fortsetzen müssen; Datumsparser aus
 `frb_print.dates` kopiert, Monatskürzel ergänzt). Ergebnis `out/pieces/hidber.jsonl`:
@@ -259,7 +261,7 @@ Muster von `frb_print.structure`/`segment` (Nummern als Kandidaten, die die Zäh
 
 ## 5. Offene Entscheide
 
-1. ~~Repo-Name und Sichtbarkeit~~: entschieden 20.12.2026, `thodel/swiss-early-modern-reread`, privat.
+1. ~~Repo-Name und Sichtbarkeit~~: entschieden 20.12.2026, `thodel/swiss-early-modern-reread`, zuerst privat, inzwischen öffentlich.
 2. ~~Reihenfolge innerhalb von Welle 1~~: der Vollauf geht nach Band (Alphabet), Welle 1 läuft seit 19.12.2026.
 3. ~~Gehört das UB Zürich hierher?~~ Nein, entschieden 20.12.2026: die Regesten stehen im Archivverzeichnis des Staatsarchivs Zürich und werden dort angebunden (mindestens über archives-quickaccess).
 
