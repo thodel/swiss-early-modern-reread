@@ -1,6 +1,14 @@
 # Berner Chronik (Valerius Anshelm): Probe und Plan
 
-Entwurf, 30.12.2026. Ausgabe: *Die Berner-Chronik des Valerius Anshelm*, hg. vom Historischen Verein des Kantons Bern, 6 Bände, Bern 1884–1901 (e-rara 31067038–31067043), 2788 Bilder.
+Stand 31.12.2026: alle sechs Bände mit Opus 5.6 gelesen und übernommen (Schritte 1 und 2); Gliederung, Register und Website stehen aus. Ausgabe: *Die Berner-Chronik des Valerius Anshelm*, hg. vom Historischen Verein des Kantons Bern, 6 Bände, Bern 1884–1901 (e-rara 31067038–31067043), 2788 Bilder.
+
+## Lesung (31.12.2026)
+
+2744 Seiten, rund 894 000 Wörter; 25 Seiten sind leer. Keine Seite fehlt oder bricht ab. Listenpreis mit Probe und Nachlesungen 170 USD, die Wochenanzeige stieg heute von 49 auf 52 %.
+
+- **Prüfung** (`scripts/check_reading.py`): Gegen die alte Lesung fehlt nichts Gedrucktes; was nur die alte hatte, waren Zeilenzahlen, eine Bleistiftnotiz, Durchscheinendes und Endlosschleifen. Neu hinzugekommen sind die vier nie gelesenen Seiten und mehrere ausgelassene Stellen.
+- **Zirkumflex:** `prompts/anshelm_v1.md` behauptete, â und ô kämen nicht vor. Der Druck hat sie («ân» = ohne; oft im Wörterverzeichnis Bd. 6). Wörterverzeichnis und verdächtige Seiten sind mit `prompts/anshelm_v2.md` neu gelesen; einzelne seltene Fälle können noch als aͤ oder oͤ dastehen. Für weitere Lesungen v2 verwenden.
+- **uͤ und ů** bleiben die unsicherste Stelle: Zwei Lesungen derselben 42 Seiten weichen bei 10 von rund 13 000 Wörtern ab. Im Kleindruck des Wörterverzeichnisses ist das Zeichen bei 1600 Pixeln oft nicht zu entscheiden.
 
 ## Ergebnis der Probe
 
@@ -33,7 +41,7 @@ Dauer: 1 bis 1½ Stunden mit 18 Lesern (Hidber: 1573 Seiten in rund 35 Minuten).
 
 ## Was noch fehlt
 
-1. **Lesung:** Die vorhandene (qwen) trennt die Zeichen über den Vokalen nicht. Bei Justinger liess dieselbe Lesung an 37 Stellen Text aus, bei Anshelm ist Ähnliches zu erwarten. Vier Seiten sind gar nicht gelesen (Bd. 3 Bild 162 und 446, Bd. 5 Bild 129, Bd. 6 Bild 130).
+1. **Lesung** (erledigt): Die frühere (qwen) trennt die Zeichen über den Vokalen nicht. Bei Justinger liess dieselbe Lesung an 37 Stellen Text aus, bei Anshelm ist Ähnliches zu erwarten. Vier Seiten sind gar nicht gelesen (Bd. 3 Bild 162 und 446, Bd. 5 Bild 129, Bd. 6 Bild 130).
 2. **Gliederung:** Kapitelüberschriften ohne Nummern, gruppiert nach Jahren (1474–1536). Neu nötig: Kapitel aus den Überschriften bilden, Jahr aus Kolumnentitel und Jahresüberschrift.
 3. **Zählung der Handschrift:** Marken wie «[III 1383]» im Text; sie sollen als eigene Verweisstellen erhalten bleiben.
 4. **Anmerkungen** am Fuss, je Seite neu gezählt; das kann die Pipeline schon.
